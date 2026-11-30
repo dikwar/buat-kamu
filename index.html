@@ -9,8 +9,8 @@
   <style>
     :root {
       --bg-void: #04040a;
-      --bg-card: rgba(18, 16, 34, 0.72);
-      --border-glass: rgba(255, 255, 255, 0.12);
+      --bg-card: rgba(18, 16, 34, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.13);
       --text-main: #f8fafc;
       --text-soft: #cbd5e1;
       --pink-core: #ff5e98;
@@ -49,18 +49,18 @@
     /* Tombol Musik Mengambang */
     .music-pill {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       z-index: 60;
       display: flex;
       align-items: center;
-      gap: 9px;
-      background: rgba(15, 13, 30, 0.82);
-      border: 1px solid rgba(255, 94, 152, 0.35);
+      gap: 8px;
+      background: rgba(15, 13, 30, 0.85);
+      border: 1px solid rgba(255, 94, 152, 0.38);
       color: var(--text-main);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       backdrop-filter: blur(12px);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
@@ -102,9 +102,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 28px 18px;
       opacity: 0;
-      transition: opacity 0.85s ease;
+      transition: opacity 0.8s ease;
     }
 
     .section.active {
@@ -157,14 +157,8 @@
       transition: transform 0.7s ease;
     }
 
-    .envelope-wrapper.opened .envelope-flap {
-      transform: rotateX(180deg);
-    }
-
-    .envelope-wrapper.opened .envelope-box {
-      transform: scale(1.12);
-      opacity: 0;
-    }
+    .envelope-wrapper.opened .envelope-flap { transform: rotateX(180deg); }
+    .envelope-wrapper.opened .envelope-box { transform: scale(1.12); opacity: 0; }
 
     .wax-seal {
       position: relative;
@@ -189,21 +183,149 @@
     .tap-hint {
       margin-top: 24px;
       font-size: 13.5px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: var(--pink-soft);
-      opacity: 0.88;
+      opacity: 0.9;
+    }
+
+    /* =========================================
+       KARAKTER BERUANG LUCU & YESA (INTERAKTIF)
+       ========================================= */
+    .duo-stage {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto 12px;
+      padding: 10px 10px 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 94, 152, 0.22);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .chat-bubbles {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 4px;
+      padding: 0 4px;
+    }
+
+    .bubble {
+      position: relative;
+      font-size: 11.5px;
+      line-height: 1.35;
+      padding: 7px 10px;
+      border-radius: 14px;
+      max-width: 48%;
+      text-align: center;
+      animation: popBubble 0.35s ease;
+    }
+
+    @keyframes popBubble {
+      from { transform: scale(0.9); opacity: 0.5; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .bubble-bear {
+      background: rgba(254, 243, 199, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      color: #fef9c3;
+    }
+
+    .bubble-bear::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 28px;
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: rgba(253, 224, 71, 0.35) transparent transparent;
+    }
+
+    .bubble-yesa {
+      background: rgba(255, 94, 152, 0.18);
+      border: 1px solid rgba(255, 94, 152, 0.4);
+      color: #ffe4e6;
+    }
+
+    .bubble-yesa::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 28px;
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: rgba(255, 94, 152, 0.4) transparent transparent;
+    }
+
+    .duo-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+      overflow: visible;
+    }
+
+    .bear-bob {
+      transform-origin: 105px 105px;
+      animation: bearTalk 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bearTalk {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      35% { transform: rotate(4deg) translateY(-2px); }
+      70% { transform: rotate(-2deg) translateY(0); }
+    }
+
+    .bear-paw-wave {
+      transform-origin: 132px 84px;
+      animation: pawWave 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pawWave {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(10deg); }
+    }
+
+    .yesa-pout {
+      transform-origin: 255px 105px;
+      animation: yesaSway 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes yesaSway {
+      from { transform: rotate(-2deg); }
+      to { transform: rotate(1.5deg); }
+    }
+
+    .anger-mark {
+      transform-origin: 286px 26px;
+      animation: pulseAnger 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseAnger {
+      from { transform: scale(0.85); opacity: 0.75; }
+      to { transform: scale(1.15); opacity: 1; }
+    }
+
+    .duo-tap-note {
+      font-size: 10px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 2px;
     }
 
     /* =========================================
        STAGE 1: SURAT PERMINTAAN MAAF (TYPEWRITER)
        ========================================= */
     .letter-card {
-      max-width: 440px;
+      max-width: 430px;
       width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
       border-radius: 26px;
-      padding: 32px 24px;
+      padding: 26px 22px;
       backdrop-filter: blur(16px);
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
       text-align: center;
@@ -211,31 +333,31 @@
 
     .pill-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--pink-core);
       background: rgba(255, 94, 152, 0.14);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 33px;
+      font-size: 31px;
       font-weight: 700;
       line-height: 1.18;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: #fff;
     }
 
     .typewriter-box {
-      min-height: 135px;
-      font-size: 14.5px;
-      line-height: 1.8;
+      min-height: 125px;
+      font-size: 14px;
+      line-height: 1.78;
       color: #e2e8f0;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       white-space: pre-line;
       text-align: center;
     }
@@ -243,7 +365,7 @@
     .cursor-blink {
       display: inline-block;
       width: 2px;
-      height: 16px;
+      height: 15px;
       background: var(--pink-core);
       margin-left: 3px;
       vertical-align: middle;
@@ -260,7 +382,7 @@
       gap: 12px;
       justify-content: center;
       align-items: center;
-      min-height: 54px;
+      min-height: 50px;
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -277,7 +399,7 @@
       background: linear-gradient(135deg, #ff5e98, #c026d3);
       color: #fff;
       border: none;
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 14px;
@@ -306,7 +428,7 @@
       text-align: center;
       max-width: 440px;
       margin-top: 38px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .gallery-top p {
@@ -318,10 +440,10 @@
     .polaroid-stack {
       display: flex;
       flex-direction: column;
-      gap: 28px;
-      max-width: 390px;
+      gap: 26px;
+      max-width: 385px;
       width: 100%;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .polaroid {
@@ -329,7 +451,7 @@
       background: linear-gradient(165deg, rgba(30, 27, 54, 0.9), rgba(15, 13, 28, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      padding: 14px 14px 22px;
+      padding: 14px 14px 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       transform: rotate(var(--tilt)) translateY(24px);
       opacity: 0;
@@ -380,7 +502,7 @@
     }
 
     .polaroid-note {
-      margin-top: 15px;
+      margin-top: 14px;
       padding: 0 6px;
       font-family: 'Cormorant Garamond', serif;
       font-size: 18px;
@@ -405,30 +527,30 @@
     }
 
     /* =========================================
-       STAGE 3: TAMAN BUNGA BERCAHAYA DI KEGELAPAN
+       STAGE 3: TAMAN BUNGA BERCAHAYA + BERUANG & YESA
        ========================================= */
     #sec-flower {
-      background: radial-gradient(circle at 50% 38%, rgba(255, 94, 152, 0.1) 0%, #020206 70%);
-      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 94, 152, 0.11) 0%, #020206 72%);
+      justify-content: flex-start;
       text-align: center;
-      padding: 46px 20px 28px;
-      gap: 14px;
+      padding: 50px 18px 34px;
+      gap: 10px;
       overflow-x: hidden;
     }
 
     /* Bulan Sabit Bercahaya di Sudut Kiri Atas */
     .crescent-moon {
       position: fixed;
-      top: 22px;
-      left: 24px;
-      width: 42px;
-      height: 42px;
+      top: 18px;
+      left: 20px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      box-shadow: -9px 7px 0 0 #fef08a;
+      box-shadow: -8px 6px 0 0 #fef08a;
       filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.7));
       opacity: 0;
       transform: translateY(-10px) rotate(-15deg);
-      transition: opacity 2s ease 0.4s, transform 2s ease 0.4s;
+      transition: opacity 2s ease 0.3s, transform 2s ease 0.3s;
       pointer-events: none;
       z-index: 4;
     }
@@ -438,11 +560,19 @@
       transform: translateY(0) rotate(-15deg);
     }
 
+    .flower-left-col {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .garden-stage {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      height: 310px;
+      max-width: 280px;
+      height: 235px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -450,28 +580,27 @@
       flex-shrink: 0;
     }
 
-    /* Cahaya Nebula di Belakang Kelopak */
     .bloom-halo {
       position: absolute;
-      width: 240px;
-      height: 240px;
-      top: 16px;
+      width: 210px;
+      height: 210px;
+      top: 8px;
       border-radius: 50%;
       background: radial-gradient(circle,
         rgba(255, 110, 168, 0.36) 0%,
         rgba(192, 38, 211, 0.16) 45%,
         transparent 72%);
-      filter: blur(22px);
+      filter: blur(20px);
       opacity: 0;
       transform: scale(0.4);
-      transition: opacity 2.2s ease 1.4s, transform 2.2s ease 1.4s;
+      transition: opacity 2s ease 1.1s, transform 2s ease 1.1s;
       pointer-events: none;
     }
 
     .bloom-active .bloom-halo {
       opacity: 1;
       transform: scale(1.2);
-      animation: breatheHalo 4.2s ease-in-out infinite alternate 3.2s;
+      animation: breatheHalo 4.2s ease-in-out infinite alternate 2.8s;
     }
 
     @keyframes breatheHalo {
@@ -479,17 +608,16 @@
       to { transform: scale(1.35); opacity: 1; }
     }
 
-    /* Cahaya Tanah Bercahaya */
     .ground-glow {
       position: absolute;
-      bottom: 4px;
-      width: 220px;
-      height: 24px;
+      bottom: 2px;
+      width: 190px;
+      height: 20px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.38) 0%, transparent 72%);
       filter: blur(8px);
       opacity: 0;
-      transition: opacity 1.8s ease 0.4s;
+      transition: opacity 1.6s ease 0.3s;
     }
 
     .bloom-active .ground-glow { opacity: 1; }
@@ -500,13 +628,10 @@
       overflow: visible;
     }
 
-    /* Grup Goyang Halus Setelah Mekar */
-    .flower-sway {
-      transform-origin: 200px 445px;
-    }
+    .flower-sway { transform-origin: 200px 445px; }
 
     .bloom-active .flower-sway {
-      animation: gentleBreeze 5.5s ease-in-out infinite alternate 3.2s;
+      animation: gentleBreeze 5.5s ease-in-out infinite alternate 2.8s;
     }
 
     @keyframes gentleBreeze {
@@ -514,7 +639,6 @@
       to { transform: rotate(2.2deg); }
     }
 
-    /* Batang Utama */
     .main-stem {
       fill: none;
       stroke: url(#stemNeon);
@@ -523,12 +647,11 @@
       filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.75));
       stroke-dasharray: 340;
       stroke-dashoffset: 340;
-      transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bloom-active .main-stem { stroke-dashoffset: 0; }
 
-    /* Rumput Bercahaya di Bawah */
     .grass-blade {
       fill: none;
       stroke: url(#grassNeon);
@@ -537,37 +660,35 @@
       opacity: 0;
       stroke-dasharray: 90;
       stroke-dashoffset: 90;
-      transition: stroke-dashoffset 1.6s ease, opacity 1.1s ease;
+      transition: stroke-dashoffset 1.5s ease, opacity 1s ease;
     }
 
     .bloom-active .grass-blade {
       opacity: 0.75;
       stroke-dashoffset: 0;
-      transition-delay: 0.4s;
+      transition-delay: 0.3s;
     }
 
-    /* Daun + Tulang Daun Bercahaya */
     .leaf-group {
       transform: scale(0);
       opacity: 0;
-      transition: transform 1.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1s ease;
+      transition: transform 1.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.9s ease;
     }
 
-    .bloom-active .lg-1 { transform: scale(1); opacity: 1; transition-delay: 0.9s; }
-    .bloom-active .lg-2 { transform: scale(1); opacity: 1; transition-delay: 1.15s; }
-    .bloom-active .lg-3 { transform: scale(0.85); opacity: 0.9; transition-delay: 1.35s; }
+    .bloom-active .lg-1 { transform: scale(1); opacity: 1; transition-delay: 0.8s; }
+    .bloom-active .lg-2 { transform: scale(1); opacity: 1; transition-delay: 1.0s; }
+    .bloom-active .lg-3 { transform: scale(0.85); opacity: 0.9; transition-delay: 1.2s; }
 
-    /* Embun Bercahaya pada Daun */
     .dew-drop {
       fill: #ffffff;
       opacity: 0;
       filter: drop-shadow(0 0 6px #a7f3d0);
-      transition: opacity 1.2s ease 1.8s;
+      transition: opacity 1.1s ease 1.5s;
     }
 
     .bloom-active .dew-drop {
       opacity: 0.95;
-      animation: twinkleDew 2.4s ease-in-out infinite alternate 2s;
+      animation: twinkleDew 2.4s ease-in-out infinite alternate 1.8s;
     }
 
     @keyframes twinkleDew {
@@ -575,31 +696,29 @@
       to { opacity: 1; transform: scale(1.2); }
     }
 
-    /* Kelopak Berlapis */
     .petal-layer {
       stroke: rgba(255, 228, 240, 0.65);
       stroke-width: 0.8;
       filter: drop-shadow(0 0 15px rgba(255, 94, 152, 0.8));
       transform: rotate(0deg) scale(0.12);
       opacity: 0;
-      transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.3s ease;
+      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
     }
 
-    .bloom-active .p-far-l  { transform: rotate(-74deg) scale(0.88); opacity: 0.55; transition-delay: 1.4s; }
-    .bloom-active .p-far-r  { transform: rotate(74deg) scale(0.88);  opacity: 0.55; transition-delay: 1.4s; }
-    .bloom-active .p-out-l  { transform: rotate(-52deg) scale(0.98); opacity: 0.82; transition-delay: 1.6s; }
-    .bloom-active .p-out-r  { transform: rotate(52deg) scale(0.98);  opacity: 0.82; transition-delay: 1.6s; }
-    .bloom-active .p-mid-l  { transform: rotate(-28deg) scale(1.04); opacity: 0.93; transition-delay: 1.8s; }
-    .bloom-active .p-mid-r  { transform: rotate(28deg) scale(1.04);  opacity: 0.93; transition-delay: 1.8s; }
-    .bloom-active .p-in-l   { transform: rotate(-12deg) scale(1.06); opacity: 0.98; transition-delay: 2.0s; }
-    .bloom-active .p-in-r   { transform: rotate(12deg) scale(1.06);  opacity: 0.98; transition-delay: 2.0s; }
-    .bloom-active .p-crown  { transform: rotate(0deg) scale(1.1);    opacity: 1;    transition-delay: 2.15s; }
+    .bloom-active .p-far-l  { transform: rotate(-74deg) scale(0.88); opacity: 0.55; transition-delay: 1.2s; }
+    .bloom-active .p-far-r  { transform: rotate(74deg) scale(0.88);  opacity: 0.55; transition-delay: 1.2s; }
+    .bloom-active .p-out-l  { transform: rotate(-52deg) scale(0.98); opacity: 0.82; transition-delay: 1.4s; }
+    .bloom-active .p-out-r  { transform: rotate(52deg) scale(0.98);  opacity: 0.82; transition-delay: 1.4s; }
+    .bloom-active .p-mid-l  { transform: rotate(-28deg) scale(1.04); opacity: 0.93; transition-delay: 1.6s; }
+    .bloom-active .p-mid-r  { transform: rotate(28deg) scale(1.04);  opacity: 0.93; transition-delay: 1.6s; }
+    .bloom-active .p-in-l   { transform: rotate(-12deg) scale(1.06); opacity: 0.98; transition-delay: 1.8s; }
+    .bloom-active .p-in-r   { transform: rotate(12deg) scale(1.06);  opacity: 0.98; transition-delay: 1.8s; }
+    .bloom-active .p-crown  { transform: rotate(0deg) scale(1.1);    opacity: 1;    transition-delay: 1.95s; }
 
-    /* Benang Sari & Inti Cahaya Emas */
     .core-stamen {
       opacity: 0;
       transform: scale(0.2);
-      transition: opacity 1.4s ease 2.4s, transform 1.6s ease 2.4s;
+      transition: opacity 1.3s ease 2.1s, transform 1.4s ease 2.1s;
       filter: drop-shadow(0 0 10px #fde047);
     }
 
@@ -608,23 +727,24 @@
       transform: scale(1);
     }
 
+    /* Kotak Teks Akhir + Voucher + WA (Pastikan Muncul Jelas!) */
     .finale-caption {
-      max-width: 430px;
+      max-width: 410px;
       width: 100%;
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 1.4s ease 1.8s, transform 1.4s ease 1.8s;
+      transition: opacity 1.1s ease 1.3s, transform 1.1s ease 1.3s;
       z-index: 3;
     }
 
-    .bloom-active .finale-caption {
+    .finale-caption.bloom-active {
       opacity: 1;
       transform: translateY(0);
     }
 
     .finale-caption h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 27px;
       color: #fff;
       margin-bottom: 6px;
       text-shadow: 0 0 24px rgba(255, 94, 152, 0.65);
@@ -632,67 +752,65 @@
 
     .finale-caption p {
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.62;
       color: #e2e8f0;
     }
 
     .touch-spark-hint {
-      margin-top: 8px;
-      font-size: 11.5px;
+      margin-top: 7px;
+      font-size: 11px;
       color: var(--pink-soft);
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     /* =========================================
        VOUCHER VIRTUAL & TOMBOL BALAS WHATSAPP
        ========================================= */
     .reward-box {
-      margin-top: 16px;
-      padding: 15px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 94, 152, 0.3);
+      margin-top: 14px;
+      padding: 14px 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 94, 152, 0.32);
       border-radius: 20px;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
 
     .reward-title {
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--pink-soft);
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       display: block;
     }
 
     .voucher-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .voucher-chip {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 9px 5px;
       color: #e2e8f0;
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 11px;
+      line-height: 1.3;
       cursor: pointer;
       transition: all 0.25s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .voucher-chip span.v-icon {
-      font-size: 18px;
-    }
+    .voucher-chip span.v-icon { font-size: 18px; }
 
     .voucher-chip.selected {
-      background: rgba(255, 94, 152, 0.26);
+      background: rgba(255, 94, 152, 0.28);
       border-color: var(--pink-core);
       color: #fff;
       box-shadow: 0 0 18px rgba(255, 94, 152, 0.45);
@@ -704,7 +822,7 @@
       background: linear-gradient(135deg, #22c55e, #15803d);
       color: #fff;
       border: none;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 13.5px;
@@ -716,26 +834,25 @@
     .btn-wa:active { transform: scale(0.97); }
 
     /* =========================================
-       TAMPILAN LAYAR LAPTOP / DESKTOP (SIDE-BY-SIDE)
+       TAMPILAN LAYAR LAPTOP / DESKTOP
        ========================================= */
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       #sec-flower.active {
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        gap: 48px;
+        gap: 44px;
         padding: 36px 48px;
       }
 
       #sec-flower .garden-stage {
-        margin: 0;
-        width: 360px;
-        height: 390px;
+        max-width: 310px;
+        height: 270px;
       }
 
       #sec-flower .finale-caption {
         text-align: left;
-        max-width: 440px;
+        max-width: 430px;
       }
     }
   </style>
@@ -764,12 +881,110 @@
         <div class="envelope-flap"></div>
         <div class="wax-seal">🤍</div>
       </div>
-      <p class="tap-hint">Ada pesan kecil buat kamu — ketuk amplopnya ya ✨</p>
+      <p class="tap-hint">Ada pesan kecil buat Yesa — ketuk amplopnya ya ✨</p>
     </div>
   </section>
 
-  <!-- STAGE 1: SURAT MAAF DENGAN EFEK KETIK -->
+  <!-- STAGE 1: BERUANG LUCU MEMBUJUK YESA + SURAT MAAF -->
   <section id="sec-apology" class="section">
+    <!-- Adegan Beruang Lucu & Yesa Marah -->
+    <div class="duo-stage" onclick="cycleApologyDialogue(event)">
+      <div class="chat-bubbles">
+        <div class="bubble bubble-bear" id="bearChat1">Yesaa... jangan marah terus dong 🥺</div>
+        <div class="bubble bubble-yesa" id="yesaChat1">Hmph! Masih kesel 😤</div>
+      </div>
+
+      <svg class="duo-svg" viewBox="0 0 360 120">
+        <!-- Bayangan Lantai -->
+        <ellipse cx="105" cy="110" rx="34" ry="5" fill="rgba(255,255,255,0.08)" />
+        <ellipse cx="255" cy="110" rx="34" ry="5" fill="rgba(255,94,152,0.12)" />
+
+        <!-- BERUANG LUCU (Kiri) -->
+        <g class="bear-bob">
+          <!-- Kaki & Badan Beruang -->
+          <ellipse cx="92" cy="103" rx="10" ry="7" fill="#92400e" />
+          <ellipse cx="118" cy="103" rx="10" ry="7" fill="#92400e" />
+          <rect x="82" y="68" width="46" height="36" rx="20" fill="#b45309" />
+          <ellipse cx="105" cy="87" rx="14" ry="12" fill="#fde68a" />
+
+          <!-- Tangan Kiri -->
+          <ellipse cx="78" cy="83" rx="8" ry="12" transform="rotate(18 78 83)" fill="#92400e" />
+
+          <!-- Tangan Kanan + Bunga Bujukan -->
+          <g class="bear-paw-wave">
+            <ellipse cx="133" cy="82" rx="8" ry="12" transform="rotate(-24 133 82)" fill="#92400e" />
+            <line x1="138" y1="82" x2="152" y2="62" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="153" cy="60" r="6" fill="#ff5e98" />
+            <circle cx="153" cy="60" r="2.5" fill="#fef08a" />
+          </g>
+
+          <!-- Telinga Beruang -->
+          <circle cx="81" cy="24" r="11" fill="#b45309" />
+          <circle cx="81" cy="24" r="6" fill="#fcd34d" />
+          <circle cx="129" cy="24" r="11" fill="#b45309" />
+          <circle cx="129" cy="24" r="6" fill="#fcd34d" />
+
+          <!-- Kepala Beruang -->
+          <ellipse cx="105" cy="46" rx="30" ry="25" fill="#b45309" />
+          <ellipse cx="105" cy="52" rx="13" ry="10" fill="#fef3c7" />
+          <!-- Mata Memelas Lucu -->
+          <circle cx="93" cy="42" r="3.5" fill="#1e1b4b" />
+          <circle cx="94" cy="41" r="1.2" fill="#fff" />
+          <circle cx="117" cy="42" r="3.5" fill="#1e1b4b" />
+          <circle cx="118" cy="41" r="1.2" fill="#fff" />
+          <!-- Alis Memelas -->
+          <path d="M 88 35 Q 93 33 98 36" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <path d="M 112 36 Q 117 33 122 35" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <!-- Hidung & Mulut -->
+          <ellipse cx="105" cy="49" rx="4" ry="2.8" fill="#451a03" />
+          <path d="M 101 55 Q 105 58 109 55" stroke="#451a03" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <!-- Pipi Merah -->
+          <ellipse cx="86" cy="50" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65" />
+          <ellipse cx="124" cy="50" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65" />
+        </g>
+
+        <!-- YESA YANG MARAH / CEMBERUT (Kanan) -->
+        <g class="yesa-pout">
+          <!-- Rambut Belakang -->
+          <path d="M 227 42 C 224 72 228 92 234 96 L 276 96 C 282 92 286 72 283 42 Z" fill="#1e1b2e" />
+          <!-- Baju Pastel -->
+          <path d="M 237 72 L 273 72 L 278 104 L 232 104 Z" rx="10" fill="#f472b6" />
+          <!-- Tangan Bersedekap (Ngambek) -->
+          <rect x="234" y="79" width="42" height="11" rx="5.5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2" />
+          <line x1="255" y1="79" x2="255" y2="90" stroke="#db2777" stroke-width="1.2" />
+
+          <!-- Kepala Yesa -->
+          <circle cx="255" cy="47" r="24" fill="#fde2d2" />
+          <!-- Poni Rambut -->
+          <path d="M 231 45 C 231 24 279 24 279 45 C 272 35 262 36 255 41 C 248 36 238 35 231 45 Z" fill="#1e1b2e" />
+          <!-- Jepit Rambut Pink -->
+          <rect x="268" y="32" width="8" height="3.5" rx="1.5" transform="rotate(20 268 32)" fill="#ff5e98" />
+
+          <!-- Alis Marah Lucu -->
+          <line x1="241" y1="41" x2="250" y2="44" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="269" y1="41" x2="260" y2="44" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Mata Melirik Sinis Lucu -->
+          <circle cx="245" cy="48" r="3" fill="#1e1b2e" />
+          <circle cx="264" cy="48" r="3" fill="#1e1b2e" />
+          <!-- Pipi Menggembung & Mulut Cemberut -->
+          <circle cx="239" cy="54" r="4.5" fill="#fb7185" opacity="0.6" />
+          <circle cx="271" cy="54" r="4.5" fill="#fb7185" opacity="0.6" />
+          <path d="M 251 58 Q 255 55 259 58" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round" />
+
+          <!-- Tanda Kesal Lucu -->
+          <g class="anger-mark" stroke="#ff5e98" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M 282 21 L 286 25 L 282 29" />
+            <path d="M 292 21 L 288 25 L 292 29" />
+          </g>
+
+          <!-- Label Nama Yesa -->
+          <rect x="236" y="102" width="38" height="15" rx="7.5" fill="rgba(255, 94, 152, 0.28)" stroke="#ff5e98" stroke-width="0.9" />
+          <text x="255" y="112.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600">Yesa</text>
+        </g>
+      </svg>
+      <div class="duo-tap-note">Ketuk beruang & Yesa buat lihat obrolan mereka 💬</div>
+    </div>
+
     <div class="letter-card">
       <span class="pill-tag">Jujur Dari Hati</span>
       <h1 id="apologyTitle"></h1>
@@ -794,115 +1009,175 @@
     <button class="btn-glow" onclick="goToFlower()">Lihat hadiah terakhir buat kamu ✨</button>
   </section>
 
-  <!-- STAGE 3: TAMAN BUNGA BERCAHAYA MEKAR DI KEGELAPAN -->
+  <!-- STAGE 3: TAMAN BUNGA BERCAHAYA + BERUANG & YESA BAIKAN -->
   <section id="sec-flower" class="section">
     <div class="crescent-moon"></div>
 
-    <div class="garden-stage" id="gardenStage">
-      <div class="bloom-halo"></div>
-      <div class="ground-glow"></div>
+    <div class="flower-left-col">
+      <div class="garden-stage" id="gardenStage">
+        <div class="bloom-halo"></div>
+        <div class="ground-glow"></div>
 
-      <svg id="luminousFlower" viewBox="0 0 400 460">
-        <defs>
-          <linearGradient id="stemNeon" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#064e3b" />
-            <stop offset="45%" stop-color="#10b981" />
-            <stop offset="100%" stop-color="#a7f3d0" />
-          </linearGradient>
+        <svg id="luminousFlower" viewBox="0 0 400 460">
+          <defs>
+            <linearGradient id="stemNeon" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#064e3b" />
+              <stop offset="45%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#a7f3d0" />
+            </linearGradient>
 
-          <linearGradient id="grassNeon" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#022c22" />
-            <stop offset="100%" stop-color="#34d399" />
-          </linearGradient>
+            <linearGradient id="grassNeon" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#022c22" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
 
-          <linearGradient id="leafNeon" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#065f46" />
-            <stop offset="100%" stop-color="#6ee7b7" />
-          </linearGradient>
+            <linearGradient id="leafNeon" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#065f46" />
+              <stop offset="100%" stop-color="#6ee7b7" />
+            </linearGradient>
 
-          <linearGradient id="petalOuter" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#831843" />
-            <stop offset="50%" stop-color="#db2777" />
-            <stop offset="100%" stop-color="#f9a8d4" />
-          </linearGradient>
+            <linearGradient id="petalOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#831843" />
+              <stop offset="50%" stop-color="#db2777" />
+              <stop offset="100%" stop-color="#f9a8d4" />
+            </linearGradient>
 
-          <linearGradient id="petalInner" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#be185d" />
-            <stop offset="50%" stop-color="#f472b6" />
-            <stop offset="90%" stop-color="#ffe4e6" />
-            <stop offset="100%" stop-color="#ffffff" />
-          </linearGradient>
-        </defs>
+            <linearGradient id="petalInner" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#be185d" />
+              <stop offset="50%" stop-color="#f472b6" />
+              <stop offset="90%" stop-color="#ffe4e6" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+          </defs>
 
-        <!-- Siluet Rumput Bercahaya di Dasar -->
-        <path class="grass-blade" d="M 165 448 Q 145 405 128 382" />
-        <path class="grass-blade" d="M 182 448 Q 168 395 158 368" />
-        <path class="grass-blade" d="M 218 448 Q 232 395 245 370" />
-        <path class="grass-blade" d="M 235 448 Q 255 408 272 385" />
+          <path class="grass-blade" d="M 165 448 Q 145 405 128 382" />
+          <path class="grass-blade" d="M 182 448 Q 168 395 158 368" />
+          <path class="grass-blade" d="M 218 448 Q 232 395 245 370" />
+          <path class="grass-blade" d="M 235 448 Q 255 408 272 385" />
 
-        <!-- Seluruh Bunga dalam Grup Goyang -->
-        <g class="flower-sway">
-          <!-- Batang Utama -->
-          <path class="main-stem" d="M 200 448 C 180 365 216 275 200 185" />
+          <g class="flower-sway">
+            <path class="main-stem" d="M 200 448 C 180 365 216 275 200 185" />
 
-          <!-- Daun 1 (Kiri Bawah) -->
-          <g transform="translate(193, 355)">
-            <g class="leaf-group lg-1">
-              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
-                    d="M 0 0 C -42 -8 -68 -36 -74 -64 C -40 -56 -16 -30 0 0 Z" />
-              <path d="M -4 -4 Q -36 -28 -64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
-              <circle class="dew-drop" cx="-46" cy="-34" r="2.2" />
-            </g>
-          </g>
-
-          <!-- Daun 2 (Kanan Tengah) -->
-          <g transform="translate(204, 295)">
-            <g class="leaf-group lg-2">
-              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
-                    d="M 0 0 C 42 -8 68 -36 74 -64 C 40 -56 16 -30 0 0 Z" />
-              <path d="M 4 -4 Q 36 -28 64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
-              <circle class="dew-drop" cx="48" cy="-36" r="2.2" />
-            </g>
-          </g>
-
-          <!-- Daun 3 (Kiri Atas) -->
-          <g transform="translate(201, 240)">
-            <g class="leaf-group lg-3">
-              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
-                    d="M 0 0 C -34 -6 -54 -28 -58 -50 C -32 -44 -12 -22 0 0 Z" />
-            </g>
-          </g>
-
-          <!-- Kepala Bunga Bercahaya -->
-          <g transform="translate(200, 185)">
-            <path class="petal-layer p-far-l" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
-            <path class="petal-layer p-far-r" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
-
-            <path class="petal-layer p-out-l" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
-            <path class="petal-layer p-out-r" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
-
-            <g class="core-stamen">
-              <path d="M 0 0 Q -18 -50 -24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
-              <circle cx="-24" cy="-94" r="3.5" fill="#fef08a" />
-              <path d="M 0 0 Q -8 -55 -10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
-              <circle cx="-10" cy="-106" r="3.8" fill="#fff" />
-              <path d="M 0 0 L 0 -112" stroke="#fde047" stroke-width="1.8" fill="none" />
-              <circle cx="0" cy="-115" r="4.5" fill="#fff" />
-              <path d="M 0 0 Q 8 -55 10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
-              <circle cx="10" cy="-106" r="3.8" fill="#fff" />
-              <path d="M 0 0 Q 18 -50 24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
-              <circle cx="24" cy="-94" r="3.5" fill="#fef08a" />
+            <g transform="translate(193, 355)">
+              <g class="leaf-group lg-1">
+                <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                      d="M 0 0 C -42 -8 -68 -36 -74 -64 C -40 -56 -16 -30 0 0 Z" />
+                <path d="M -4 -4 Q -36 -28 -64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
+                <circle class="dew-drop" cx="-46" cy="-34" r="2.2" />
+              </g>
             </g>
 
-            <path class="petal-layer p-mid-l" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
-            <path class="petal-layer p-mid-r" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
+            <g transform="translate(204, 295)">
+              <g class="leaf-group lg-2">
+                <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                      d="M 0 0 C 42 -8 68 -36 74 -64 C 40 -56 16 -30 0 0 Z" />
+                <path d="M 4 -4 Q 36 -28 64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
+                <circle class="dew-drop" cx="48" cy="-36" r="2.2" />
+              </g>
+            </g>
 
-            <path class="petal-layer p-in-l" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
-            <path class="petal-layer p-in-r" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
-            <path class="petal-layer p-crown" fill="url(#petalInner)" d="M 0 0 C -24 -34 -20 -96 0 -118 C 20 -96 24 -34 0 0 Z" />
+            <g transform="translate(201, 240)">
+              <g class="leaf-group lg-3">
+                <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                      d="M 0 0 C -34 -6 -54 -28 -58 -50 C -32 -44 -12 -22 0 0 Z" />
+              </g>
+            </g>
+
+            <g transform="translate(200, 185)">
+              <path class="petal-layer p-far-l" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
+              <path class="petal-layer p-far-r" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
+
+              <path class="petal-layer p-out-l" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
+              <path class="petal-layer p-out-r" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
+
+              <g class="core-stamen">
+                <path d="M 0 0 Q -18 -50 -24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
+                <circle cx="-24" cy="-94" r="3.5" fill="#fef08a" />
+                <path d="M 0 0 Q -8 -55 -10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
+                <circle cx="-10" cy="-106" r="3.8" fill="#fff" />
+                <path d="M 0 0 L 0 -112" stroke="#fde047" stroke-width="1.8" fill="none" />
+                <circle cx="0" cy="-115" r="4.5" fill="#fff" />
+                <path d="M 0 0 Q 8 -55 10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
+                <circle cx="10" cy="-106" r="3.8" fill="#fff" />
+                <path d="M 0 0 Q 18 -50 24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
+                <circle cx="24" cy="-94" r="3.5" fill="#fef08a" />
+              </g>
+
+              <path class="petal-layer p-mid-l" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
+              <path class="petal-layer p-mid-r" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
+
+              <path class="petal-layer p-in-l" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
+              <path class="petal-layer p-in-r" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
+              <path class="petal-layer p-crown" fill="url(#petalInner)" d="M 0 0 C -24 -34 -20 -96 0 -118 C 20 -96 24 -34 0 0 Z" />
+            </g>
           </g>
-        </g>
-      </svg>
+        </svg>
+      </div>
+
+      <!-- Beruang Lucu & Yesa Tersenyum di Taman Bunga -->
+      <div class="duo-stage" onclick="cycleFinaleDialogue(event)" style="margin-top: 4px;">
+        <div class="chat-bubbles">
+          <div class="bubble bubble-bear" id="bearChat2">Yeayy Yesa udah nggak cemberut 🐻✨</div>
+          <div class="bubble bubble-yesa" id="yesaChat2">Iyaa, makasih bunganya 🤍</div>
+        </div>
+
+        <svg class="duo-svg" viewBox="0 0 360 118">
+          <ellipse cx="115" cy="108" rx="34" ry="5" fill="rgba(255,255,255,0.08)" />
+          <ellipse cx="245" cy="108" rx="34" ry="5" fill="rgba(255,94,152,0.14)" />
+
+          <!-- BERUANG LUCU SENANG -->
+          <g class="bear-bob">
+            <ellipse cx="102" cy="101" rx="10" ry="7" fill="#92400e" />
+            <ellipse cx="128" cy="101" rx="10" ry="7" fill="#92400e" />
+            <rect x="92" y="66" width="46" height="36" rx="20" fill="#b45309" />
+            <ellipse cx="115" cy="85" rx="14" ry="12" fill="#fde68a" />
+            <ellipse cx="88" cy="78" rx="8" ry="12" transform="rotate(30 88 78)" fill="#92400e" />
+            <g class="bear-paw-wave">
+              <ellipse cx="143" cy="78" rx="8" ry="12" transform="rotate(-32 143 78)" fill="#92400e" />
+              <text x="152" y="64" font-size="14">💖</text>
+            </g>
+            <circle cx="91" cy="22" r="11" fill="#b45309" />
+            <circle cx="91" cy="22" r="6" fill="#fcd34d" />
+            <circle cx="139" cy="22" r="11" fill="#b45309" />
+            <circle cx="139" cy="22" r="6" fill="#fcd34d" />
+            <ellipse cx="115" cy="44" rx="30" ry="25" fill="#b45309" />
+            <ellipse cx="115" cy="50" rx="13" ry="10" fill="#fef3c7" />
+            <!-- Mata Bahagia -->
+            <path d="M 99 41 Q 103 36 107 41" stroke="#1e1b4b" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <path d="M 123 41 Q 127 36 131 41" stroke="#1e1b4b" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="115" cy="47" rx="4" ry="2.8" fill="#451a03" />
+            <path d="M 110 52 Q 115 58 120 52" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round" />
+            <ellipse cx="96" cy="48" rx="5" ry="2.8" fill="#fb7185" opacity="0.7" />
+            <ellipse cx="134" cy="48" rx="5" ry="2.8" fill="#fb7185" opacity="0.7" />
+          </g>
+
+          <!-- YESA TERSENYUM LAGI -->
+          <g class="yesa-pout">
+            <path d="M 217 40 C 214 70 218 90 224 94 L 266 94 C 272 90 276 70 273 40 Z" fill="#1e1b2e" />
+            <path d="M 227 70 L 263 70 L 268 102 L 222 102 Z" fill="#f472b6" />
+            <!-- Tangan Memegang Bunga -->
+            <ellipse cx="222" cy="82" rx="6" ry="10" transform="rotate(20 222 82)" fill="#fde2d2" />
+            <ellipse cx="268" cy="82" rx="6" ry="10" transform="rotate(-20 268 82)" fill="#fde2d2" />
+            <line x1="220" y1="86" x2="210" y2="66" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" />
+            <circle cx="209" cy="64" r="5.5" fill="#ff5e98" />
+            <circle cx="209" cy="64" r="2.2" fill="#fef08a" />
+
+            <circle cx="245" cy="45" r="24" fill="#fde2d2" />
+            <path d="M 221 43 C 221 22 269 22 269 43 C 262 33 252 34 245 39 C 238 34 228 33 221 43 Z" fill="#1e1b2e" />
+            <rect x="258" y="30" width="8" height="3.5" rx="1.5" transform="rotate(20 258 30)" fill="#ff5e98" />
+
+            <!-- Mata Senyum Manis -->
+            <path d="M 232 45 Q 236 40 240 45" stroke="#1e1b2e" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M 250 45 Q 254 40 258 45" stroke="#1e1b2e" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <circle cx="230" cy="51" r="4.5" fill="#fb7185" opacity="0.65" />
+            <circle cx="260" cy="51" r="4.5" fill="#fb7185" opacity="0.65" />
+            <path d="M 240 53 Q 245 59 250 53" stroke="#be185d" stroke-width="2.1" fill="none" stroke-linecap="round" />
+
+            <rect x="226" y="100" width="38" height="15" rx="7.5" fill="rgba(255, 94, 152, 0.28)" stroke="#ff5e98" stroke-width="0.9" />
+            <text x="245" y="110.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600">Yesa</text>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <div class="finale-caption" id="finaleCaption">
@@ -971,6 +1246,36 @@
     document.getElementById("apologyTitle").textContent = KONFIGURASI.judulMaaf;
     document.getElementById("finalText").textContent = KONFIGURASI.pesanAkhirBunga;
 
+    // Dialog Interaktif Beruang Lucu & Yesa (Stage 1 - Masih Ngambek)
+    const apologyDialogues = [
+      { bear: "Yesaa... jangan marah terus dong 🥺", yesa: "Hmph! Masih kesel 😤" },
+      { bear: "Aku bawa bunga buat Yesa nih 🌸", yesa: "Beneran nyesel nggak? 😒" },
+      { bear: "Nyesel banget, nggak mau Yesa sedih 🐻", yesa: "Baca dulu suratnya coba 🫣" }
+    ];
+    let apDialIdx = 0;
+
+    function cycleApologyDialogue(e) {
+      apDialIdx = (apDialIdx + 1) % apologyDialogues.length;
+      document.getElementById("bearChat1").textContent = apologyDialogues[apDialIdx].bear;
+      document.getElementById("yesaChat1").textContent = apologyDialogues[apDialIdx].yesa;
+      if (e) spawnHeart(e.clientX, e.clientY);
+    }
+
+    // Dialog Interaktif Beruang Lucu & Yesa (Stage 3 - Sudah Baikan)
+    const finaleDialogues = [
+      { bear: "Yeayy Yesa udah nggak cemberut 🐻✨", yesa: "Iyaa, makasih bunganya 🤍" },
+      { bear: "Jangan sedih lagi ya Yesa cantik 🌸", yesa: "Iya beruang bawel hehe 😊" },
+      { bear: "Pilih hadiahnya di bawah ya Yesa 🎁", yesa: "Oke, aku pilih dulu ✨" }
+    ];
+    let finDialIdx = 0;
+
+    function cycleFinaleDialogue(e) {
+      finDialIdx = (finDialIdx + 1) % finaleDialogues.length;
+      document.getElementById("bearChat2").textContent = finaleDialogues[finDialIdx].bear;
+      document.getElementById("yesaChat2").textContent = finaleDialogues[finDialIdx].yesa;
+      if (e) spawnHeart(e.clientX, e.clientY);
+    }
+
     // Render Polaroid
     const grid = document.getElementById("polaroidGrid");
     const tilts = ["-1.5deg", "1.4deg", "-1.1deg"];
@@ -1032,7 +1337,7 @@
         toEl.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (callback) callback();
-      }, 650);
+      }, 600);
     }
 
     // Buka Amplop + Mulai Musik + Efek Ketik
@@ -1044,7 +1349,7 @@
 
       setTimeout(() => {
         switchStage("sec-envelope", "sec-apology", startTypewriter);
-      }, 650);
+      }, 600);
     }
 
     function startTypewriter() {
@@ -1099,12 +1404,12 @@
           setTimeout(() => {
             for (let k = 0; k < 18; k++) {
               spawnFirefly(
-                window.innerWidth * 0.35 + (Math.random() * 140 - 70),
-                window.innerHeight * 0.4 + (Math.random() * 100 - 50)
+                window.innerWidth * 0.5 + (Math.random() * 160 - 80),
+                window.innerHeight * 0.25 + (Math.random() * 100 - 50)
               );
             }
-          }, 2000);
-        }, 350);
+          }, 1600);
+        }, 300);
       });
     }
 
