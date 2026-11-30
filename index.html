@@ -56,21 +56,54 @@
       50% { transform: translateY(-45px) scale(1.1); opacity: 0.7; }
     }
 
-    /* Kontrol Musik */
-    .music-btn {
+    /* Pemutar Musik Mengambang */
+    .music-pill {
       position: fixed;
       top: 16px;
       right: 16px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(18, 16, 36, 0.78);
+      border: 1px solid rgba(255, 107, 157, 0.35);
       color: var(--text-main);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: 0.3s;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s, border-color 0.3s;
+    }
+
+    .music-pill:active {
+      transform: scale(0.95);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--accent-pink);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite alternate 0.2s; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite alternate 0.35s; }
+    .music-pill.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite alternate 0.1s; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 13px; }
     }
 
     /* Container Halaman */
@@ -175,6 +208,7 @@
     .gallery-header {
       text-align: center;
       max-width: 460px;
+      margin-top: 34px;
       margin-bottom: 28px;
     }
 
@@ -239,7 +273,7 @@
       background: #030306;
       text-align: center;
       justify-content: space-between;
-      padding-top: 36px;
+      padding-top: 48px;
       padding-bottom: 42px;
     }
 
@@ -254,7 +288,6 @@
       margin: auto;
     }
 
-    /* Cahaya Ambient di Belakang Bunga */
     .ambient-aura {
       position: absolute;
       width: 240px;
@@ -286,7 +319,6 @@
       overflow: visible;
     }
 
-    /* Animasi Batang */
     .stem-path {
       fill: none;
       stroke: url(#stemGrad);
@@ -302,7 +334,6 @@
       stroke-dashoffset: 0;
     }
 
-    /* Animasi Daun */
     .leaf {
       fill: url(#leafGrad);
       filter: drop-shadow(0 0 8px var(--stem-glow));
@@ -323,7 +354,6 @@
       transition-delay: 1.45s;
     }
 
-    /* Animasi Kelopak Mekar */
     .petal {
       fill: url(#petalGrad);
       stroke: rgba(255, 220, 235, 0.55);
@@ -342,7 +372,6 @@
     .bloom-active .petal-mid-r  { transform: rotate(22deg) scale(1.04);  opacity: 0.95; transition-delay: 2.4s; }
     .bloom-active .petal-center { transform: rotate(0deg) scale(1.08);   opacity: 1;    transition-delay: 2.65s; }
 
-    /* Benang Sari & Inti Cahaya */
     .stamen {
       opacity: 0;
       transform: scale(0.2);
@@ -355,7 +384,6 @@
       transform: scale(1);
     }
 
-    /* Serbuk Cahaya Terbang dari Bunga */
     .pollen {
       fill: #fef08a;
       opacity: 0;
@@ -401,7 +429,19 @@
 <body>
 
   <div id="particles"></div>
-  <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🔇 Musik: Mati</button>
+
+  <!-- Audio MP3 (Otomatis jalan kalau kamu upload lagu.mp3 ke GitHub) -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="lagu.mp3" type="audio/mpeg" onerror="handleMp3Missing()">
+  </audio>
+
+  <!-- Tombol Pemutar Musik -->
+  <button class="music-pill" id="musicToggle" onclick="toggleMusic()">
+    <div class="eq-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="musicLabel">Putar Musik</span>
+  </button>
 
   <!-- HALAMAN 1: PERMINTAAN MAAF -->
   <section id="sec-apology" class="section active">
@@ -436,20 +476,17 @@
 
       <svg id="glowing-flower" viewBox="0 0 400 460">
         <defs>
-          <!-- Gradasi Batang Bercahaya -->
           <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stop-color="#065f46" />
             <stop offset="50%" stop-color="#10b981" />
             <stop offset="100%" stop-color="#6ee7b7" />
           </linearGradient>
 
-          <!-- Gradasi Daun -->
           <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#047857" />
             <stop offset="100%" stop-color="#34d399" />
           </linearGradient>
 
-          <!-- Gradasi Kelopak Bunga Bercahaya -->
           <linearGradient id="petalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stop-color="#9d174d" />
             <stop offset="45%" stop-color="#ec4899" />
@@ -469,17 +506,14 @@
           <path class="leaf leaf-2" d="M 0 0 C 38 -8 62 -34 66 -58 C 36 -52 14 -28 0 0 Z" />
         </g>
 
-        <!-- Kepala Bunga (Berpusat di ujung batang 200, 195) -->
+        <!-- Kepala Bunga -->
         <g transform="translate(200, 195)">
-          <!-- Kelopak Belakang -->
           <path class="petal petal-back-l" d="M 0 0 C -26 -35 -24 -95 0 -118 C 24 -95 26 -35 0 0 Z" />
           <path class="petal petal-back-r" d="M 0 0 C -26 -35 -24 -95 0 -118 C 24 -95 26 -35 0 0 Z" />
 
-          <!-- Kelopak Luar -->
           <path class="petal petal-out-l" d="M 0 0 C -30 -38 -28 -102 0 -126 C 28 -102 30 -38 0 0 Z" />
           <path class="petal petal-out-r" d="M 0 0 C -30 -38 -28 -102 0 -126 C 28 -102 30 -38 0 0 Z" />
 
-          <!-- Benang Sari Bercahaya -->
           <g class="stamen">
             <path d="M 0 0 Q -14 -45 -18 -82" stroke="#fde047" stroke-width="1.6" fill="none" />
             <circle cx="-18" cy="-84" r="3.5" fill="#fef08a" />
@@ -489,12 +523,10 @@
             <circle cx="18" cy="-84" r="3.5" fill="#fef08a" />
           </g>
 
-          <!-- Kelopak Tengah & Depan -->
           <path class="petal petal-mid-l" d="M 0 0 C -28 -36 -25 -98 0 -122 C 25 -98 28 -36 0 0 Z" />
           <path class="petal petal-mid-r" d="M 0 0 C -28 -36 -25 -98 0 -122 C 25 -98 28 -36 0 0 Z" />
           <path class="petal petal-center" d="M 0 0 C -26 -34 -22 -94 0 -116 C 22 -94 26 -34 0 0 Z" />
 
-          <!-- Serbuk Cahaya Melayang -->
           <circle class="pollen" cx="-25" cy="-40" r="2.2" style="animation-delay: 3.1s;" />
           <circle class="pollen" cx="22" cy="-50" r="2.5" style="animation-delay: 3.7s;" />
           <circle class="pollen" cx="-8" cy="-65" r="1.8" style="animation-delay: 4.2s;" />
@@ -511,28 +543,27 @@
 
   <script>
     // =====================================================================
-    // 1. EDIT TEKS & FOTO DIA DI BAGIAN INI SAJA
+    // 1. EDIT TEKS, JUDUL LAGU & FOTO DIA DI BAGIAN INI SAJA
     // =====================================================================
     const KONFIGURASI = {
+      judulLagu: "Lagu Buat Kamu 🎵",
       judulMaaf: "Maafin Aku Ya, Sayang...",
       isiMaaf:
         "Aku sadar hari ini aku udah bikin kamu sedih dan kecewa.\n" +
         "Nggak ada alasan buat ngebelain diri—aku salah udah bikin mood kamu berantakan.\n\n" +
         "Maafin aku ya? Aku nggak suka lihat kamu sedih kayak gini.",
 
-      // Simpan foto dia di folder yang sama dengan index.html (contoh: foto1.jpg)
-      // atau ganti dengan link URL foto
       galeriFoto: [
         {
-          file: "foto1.jpg",
+          file: "foto1.jpeg",
           caption: "Ini salah satu foto favorit aku. Senyum kamu di sini selalu bikin hari aku tenang."
         },
         {
-          file: "foto2.jpg",
+          file: "foto2.jpeg",
           caption: "Maaf ya hari ini aku malah jadi alasan senyum ini meredup."
         },
         {
-          file: "foto3.jpg",
+          file: "foto3.jpeg",
           caption: "Kamu selalu jadi orang paling berharga buat aku, jangan sedih lama-lama ya."
         }
       ],
@@ -543,12 +574,11 @@
     };
     // =====================================================================
 
-    // Render Teks Konfigurasi
     document.getElementById("apologyTitle").textContent = KONFIGURASI.judulMaaf;
     document.getElementById("apologyBody").textContent = KONFIGURASI.isiMaaf;
     document.getElementById("finalText").textContent = KONFIGURASI.pesanAkhirBunga;
 
-    // Render Galeri Foto (dengan fallback cantik jika file foto belum dimasukkan)
+    // Render Galeri Foto
     const grid = document.getElementById("photoGrid");
     KONFIGURASI.galeriFoto.forEach((item, idx) => {
       const card = document.createElement("div");
@@ -627,47 +657,147 @@
       }, 750);
     }
 
-    // Generator Melodi Kotak Musik Lembut (Web Audio API - Tanpa File MP3 Eksternal)
-    let audioCtx = null;
-    let musicInterval = null;
+    // =====================================================================
+    // SISTEM MUSIK GANDA (MP3 LAGU.MP3 + PIANO ROMANTIS BAWAAN)
+    // =====================================================================
+    const bgMusic = document.getElementById("bgMusic");
+    const musicPill = document.getElementById("musicToggle");
+    const musicLabel = document.getElementById("musicLabel");
+
+    let hasCustomMp3 = true;
     let isPlaying = false;
-    const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 987.77, 783.99, 659.25];
-    let noteIdx = 0;
+    let audioCtx = null;
+    let synthTimer = null;
+    let stepIndex = 0;
 
-    function playNote() {
+    function handleMp3Missing() {
+      hasCustomMp3 = false;
+    }
+
+    // Progresi Akor & Melodi Piano Ballad Romantis (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+    const balladSequence = [
+      // Bar 1: Cmaj7
+      { chord: [130.81, 261.63, 329.63], note: 659.25 },
+      { chord: null,                     note: 783.99 },
+      { chord: [246.94, 329.63],         note: 987.77 },
+      { chord: null,                     note: 880.00 },
+      // Bar 2: Am7
+      { chord: [110.00, 220.00, 261.63], note: 783.99 },
+      { chord: null,                     note: 659.25 },
+      { chord: [196.00, 261.63],         note: 587.33 },
+      { chord: null,                     note: 523.25 },
+      // Bar 3: Fmaj7
+      { chord: [87.31, 174.61, 220.00],  note: 440.00 },
+      { chord: null,                     note: 523.25 },
+      { chord: [164.81, 220.00],         note: 659.25 },
+      { chord: null,                     note: 783.99 },
+      // Bar 4: G6
+      { chord: [98.00, 196.00, 246.94],  note: 698.46 },
+      { chord: null,                     note: 659.25 },
+      { chord: [164.81, 246.94],         note: 587.33 },
+      { chord: null,                     note: 493.88 }
+    ];
+
+    function triggerPianoVoice(freq, volume, duration, isBass) {
       if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
-      noteIdx++;
 
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
+      osc1.type = "sine";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq, now);
 
-      osc.connect(gain);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(isBass ? 520 : 1250, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.65);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+    }
+
+    function playBalladStep() {
+      const current = balladSequence[stepIndex % balladSequence.length];
+      stepIndex++;
+
+      if (current.chord) {
+        current.chord.forEach((f, i) => {
+          triggerPianoVoice(f, i === 0 ? 0.045 : 0.028, 2.4, i === 0);
+        });
+      }
+      if (current.note) {
+        triggerPianoVoice(current.note, 0.055, 1.9, false);
+      }
+    }
+
+    function startPianoBallad() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      clearInterval(synthTimer);
+      playBalladStep();
+      synthTimer = setInterval(playBalladStep, 760);
+      setPlayingUI(true);
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        musicPill.classList.add("playing");
+        musicLabel.textContent = KONFIGURASI.judulLagu;
+      } else {
+        musicPill.classList.remove("playing");
+        musicLabel.textContent = "Musik Dijeda";
+      }
     }
 
     function startMusic() {
       if (isPlaying) return;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      isPlaying = true;
-      document.getElementById("musicToggle").textContent = "🎵 Musik: Nyala";
-      playNote();
-      musicInterval = setInterval(playNote, 900);
+
+      if (hasCustomMp3) {
+        bgMusic.volume = 0.65;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              setPlayingUI(true);
+            })
+            .catch(() => {
+              hasCustomMp3 = false;
+              startPianoBallad();
+            });
+        } else {
+          setPlayingUI(true);
+        }
+      } else {
+        startPianoBallad();
+      }
     }
 
     function toggleMusic() {
-      const btn = document.getElementById("musicToggle");
       if (isPlaying) {
-        clearInterval(musicInterval);
-        isPlaying = false;
-        btn.textContent = "🔇 Musik: Mati";
+        if (hasCustomMp3 && !bgMusic.paused) {
+          bgMusic.pause();
+        }
+        clearInterval(synthTimer);
+        setPlayingUI(false);
       } else {
         startMusic();
       }
