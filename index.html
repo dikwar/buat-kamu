@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Buat Kamu 🤍</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #07070d;
-      --bg-card: rgba(255, 255, 255, 0.05);
-      --border-card: rgba(255, 255, 255, 0.12);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent-pink: #ff6b9d;
-      --accent-glow: rgba(255, 107, 157, 0.55);
-      --stem-glow: rgba(52, 211, 153, 0.65);
+      --bg-void: #04040a;
+      --bg-card: rgba(18, 16, 34, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --pink-core: #ff5e98;
+      --pink-soft: #fbcfe8;
+      --purple-glow: #a855f7;
+      --emerald-glow: #34d399;
     }
 
     * {
@@ -23,10 +24,11 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body {
-      background: radial-gradient(circle at top, #121024 0%, var(--bg-dark) 75%);
+      background: radial-gradient(ellipse at top, #13102b 0%, var(--bg-void) 75%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
@@ -34,90 +36,75 @@
       position: relative;
     }
 
-    /* Partikel Cahaya Latar */
-    #particles {
+    /* Canvas Latar Bintang & Kunang-kunang Interaktif */
+    #skyCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 0;
     }
 
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff 0%, var(--accent-pink) 60%, transparent 100%);
-      opacity: 0;
-      animation: floatParticle var(--dur) ease-in-out infinite;
-      animation-delay: var(--delay);
-    }
-
-    @keyframes floatParticle {
-      0%, 100% { transform: translateY(0) scale(0.6); opacity: 0; }
-      50% { transform: translateY(-45px) scale(1.1); opacity: 0.7; }
-    }
-
-    /* Pemutar Musik Mengambang */
+    /* Tombol Musik Mengambang */
     .music-pill {
       position: fixed;
       top: 16px;
       right: 16px;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(18, 16, 36, 0.78);
-      border: 1px solid rgba(255, 107, 157, 0.35);
+      gap: 9px;
+      background: rgba(15, 13, 30, 0.82);
+      border: 1px solid rgba(255, 94, 152, 0.35);
       color: var(--text-main);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s, border-color 0.3s;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s;
     }
 
-    .music-pill:active {
-      transform: scale(0.95);
-    }
+    .music-pill:active { transform: scale(0.94); }
 
     .eq-bars {
       display: flex;
       align-items: flex-end;
       gap: 2.5px;
-      height: 13px;
+      height: 12px;
     }
 
     .eq-bars span {
       width: 2.5px;
       height: 4px;
-      background: var(--accent-pink);
+      background: var(--pink-core);
       border-radius: 2px;
-      transition: height 0.2s;
     }
 
-    .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
-    .music-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite alternate 0.2s; }
-    .music-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite alternate 0.35s; }
-    .music-pill.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite alternate 0.1s; }
+    .music-pill.playing .eq-bars span:nth-child(1) { animation: eq 0.65s ease-in-out infinite alternate; }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation: eq 0.45s ease-in-out infinite alternate 0.2s; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation: eq 0.75s ease-in-out infinite alternate 0.35s; }
+    .music-pill.playing .eq-bars span:nth-child(4) { animation: eq 0.55s ease-in-out infinite alternate 0.1s; }
 
-    @keyframes eqBounce {
+    @keyframes eq {
       from { height: 3px; }
-      to { height: 13px; }
+      to { height: 12px; }
     }
 
-    /* Container Halaman */
+    /* Sistem Halaman */
     .section {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       min-height: 100vh;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 32px 20px;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.85s ease;
     }
 
     .section.active {
@@ -125,318 +112,506 @@
       opacity: 1;
     }
 
-    /* SECTION 1: SURAT MAAF */
-    .card-apology {
+    /* =========================================
+       STAGE 0: AMPLOP PEMBUKA
+       ========================================= */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      background: linear-gradient(145deg, #1e193b, #120f24);
+      border: 1px solid rgba(255, 94, 152, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 94, 152, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+      animation: floatEnvelope 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 95px;
+      background: linear-gradient(180deg, rgba(255, 94, 152, 0.22), rgba(30, 25, 59, 0.9));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      transform-origin: top;
+      transition: transform 0.7s ease;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wrapper.opened .envelope-box {
+      transform: scale(1.12);
+      opacity: 0;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff7eb3, #be185d);
+      box-shadow: 0 0 22px rgba(255, 94, 152, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      animation: pulseSeal 2s infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 94, 152, 0.7); }
+      50% { transform: scale(1.08); box-shadow: 0 0 32px rgba(255, 94, 152, 1); }
+    }
+
+    .tap-hint {
+      margin-top: 24px;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      color: var(--pink-soft);
+      opacity: 0.88;
+    }
+
+    /* =========================================
+       STAGE 1: SURAT PERMINTAAN MAAF (TYPEWRITER)
+       ========================================= */
+    .letter-card {
       max-width: 440px;
       width: 100%;
       background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 24px;
+      border: 1px solid var(--border-glass);
+      border-radius: 26px;
       padding: 32px 24px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
       text-align: center;
     }
 
-    .badge {
+    .pill-tag {
       display: inline-block;
       font-size: 11px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: var(--accent-pink);
-      background: rgba(255, 107, 157, 0.12);
+      color: var(--pink-core);
+      background: rgba(255, 94, 152, 0.14);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 1.2;
-      margin-bottom: 16px;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 18px;
       color: #fff;
     }
 
-    .apology-text {
+    .typewriter-box {
+      min-height: 135px;
       font-size: 14.5px;
-      line-height: 1.75;
-      color: #d1d5db;
-      margin-bottom: 28px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      margin-bottom: 26px;
       white-space: pre-line;
+      text-align: center;
     }
 
-    .btn-group {
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: var(--pink-core);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .action-row {
       display: flex;
       gap: 12px;
       justify-content: center;
       align-items: center;
-      min-height: 52px;
-      position: relative;
+      min-height: 54px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #ff6b9d, #c026d3);
+    .action-row.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, #ff5e98, #c026d3);
       color: #fff;
       border: none;
-      padding: 13px 26px;
+      padding: 13px 28px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 0 24px var(--accent-glow);
+      box-shadow: 0 0 26px rgba(255, 94, 152, 0.55);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
+    .btn-glow:active { transform: scale(0.95); }
 
     .btn-dodge {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
-      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.07);
+      color: #94a3b8;
+      border: 1px solid var(--border-glass);
       padding: 12px 22px;
       border-radius: 999px;
       font-size: 13.5px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
     }
 
-    /* SECTION 2: GALERI FOTO DIA */
-    .gallery-header {
+    /* =========================================
+       STAGE 2: GALERI POLAROID AESTHETIC
+       ========================================= */
+    .gallery-top {
       text-align: center;
-      max-width: 460px;
-      margin-top: 34px;
+      max-width: 440px;
+      margin-top: 38px;
       margin-bottom: 28px;
     }
 
-    .gallery-header p {
-      font-size: 14px;
-      color: var(--text-muted);
+    .gallery-top p {
+      font-size: 13.5px;
+      color: #94a3b8;
       margin-top: 6px;
     }
 
-    .photo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      max-width: 420px;
+    .polaroid-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 390px;
       width: 100%;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
-    .photo-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-card);
+    .polaroid {
+      position: relative;
+      background: linear-gradient(165deg, rgba(30, 27, 54, 0.9), rgba(15, 13, 28, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      padding: 12px 12px 18px;
-      backdrop-filter: blur(10px);
-      transform: translateY(20px);
+      padding: 14px 14px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      transform: rotate(var(--tilt)) translateY(24px);
       opacity: 0;
-      animation: slideUp 0.7s ease forwards;
+      animation: polaroidIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    @keyframes slideUp {
-      to { transform: translateY(0); opacity: 1; }
+    .polaroid:active {
+      transform: scale(0.98) rotate(0deg);
+      border-color: rgba(255, 94, 152, 0.5);
     }
 
-    .photo-wrap {
+    @keyframes polaroidIn {
+      to {
+        transform: rotate(var(--tilt)) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .polaroid-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 3;
+      background: rgba(10, 10, 20, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .polaroid-img {
       width: 100%;
       aspect-ratio: 4 / 5;
       border-radius: 14px;
       overflow: hidden;
-      background: #151426;
-      position: relative;
+      background: #141226;
     }
 
-    .photo-wrap img {
+    .polaroid-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .photo-caption {
-      margin-top: 14px;
+    .polaroid-note {
+      margin-top: 15px;
       padding: 0 6px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #e5e7eb;
-      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
       font-style: italic;
-    }
-
-    /* SECTION 3: BUNGA BERCAHAYA MEKAR DI KEGELAPAN */
-    #sec-flower {
-      background: #030306;
+      line-height: 1.5;
+      color: #f1f5f9;
       text-align: center;
-      justify-content: space-between;
-      padding-top: 48px;
-      padding-bottom: 42px;
     }
 
-    .flower-stage {
+    /* Floating Heart saat Foto Diketuk */
+    .tap-heart {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 70;
+      animation: floatHeart 1.2s ease-out forwards;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -130px) scale(1.3); opacity: 0; }
+    }
+
+    /* =========================================
+       STAGE 3: TAMAN BUNGA BERCAHAYA DI KEGELAPAN
+       ========================================= */
+    #sec-flower {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 94, 152, 0.08) 0%, #020206 68%);
+      justify-content: space-between;
+      text-align: center;
+      padding-top: 44px;
+      padding-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .garden-stage {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      height: 440px;
+      max-width: 400px;
+      height: 450px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: auto;
     }
 
-    .ambient-aura {
+    /* Cahaya Nebula di Belakang Kelopak */
+    .bloom-halo {
       position: absolute;
-      width: 240px;
-      height: 240px;
-      top: 60px;
+      width: 270px;
+      height: 270px;
+      top: 45px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 107, 157, 0.28) 0%, rgba(168, 85, 247, 0.12) 45%, transparent 72%);
-      filter: blur(18px);
+      background: radial-gradient(circle,
+        rgba(255, 110, 168, 0.34) 0%,
+        rgba(192, 38, 211, 0.16) 45%,
+        transparent 72%);
+      filter: blur(22px);
       opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 2.5s ease 1.8s, transform 2.5s ease 1.8s;
+      transform: scale(0.4);
+      transition: opacity 2.6s ease 1.8s, transform 2.6s ease 1.8s;
       pointer-events: none;
     }
 
-    .bloom-active .ambient-aura {
+    .bloom-active .bloom-halo {
       opacity: 1;
-      transform: scale(1.25);
-      animation: pulseAura 4s ease-in-out infinite alternate 3.5s;
+      transform: scale(1.2);
+      animation: breatheHalo 4.2s ease-in-out infinite alternate 3.6s;
     }
 
-    @keyframes pulseAura {
-      from { transform: scale(1.15); opacity: 0.85; }
-      to { transform: scale(1.38); opacity: 1; }
+    @keyframes breatheHalo {
+      from { transform: scale(1.1); opacity: 0.8; }
+      to { transform: scale(1.35); opacity: 1; }
     }
 
-    svg#glowing-flower {
+    /* Cahaya Tanah Bercahaya */
+    .ground-glow {
+      position: absolute;
+      bottom: 8px;
+      width: 240px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.35) 0%, transparent 72%);
+      filter: blur(8px);
+      opacity: 0;
+      transition: opacity 1.8s ease 0.4s;
+    }
+
+    .bloom-active .ground-glow { opacity: 1; }
+
+    svg#luminousFlower {
       width: 100%;
       height: 100%;
       overflow: visible;
     }
 
-    .stem-path {
+    /* Grup Goyang Halus Setelah Mekar */
+    .flower-sway {
+      transform-origin: 200px 445px;
+    }
+
+    .bloom-active .flower-sway {
+      animation: gentleBreeze 5.5s ease-in-out infinite alternate 3.8s;
+    }
+
+    @keyframes gentleBreeze {
+      from { transform: rotate(-2.2deg); }
+      to { transform: rotate(2.2deg); }
+    }
+
+    /* Batang Utama */
+    .main-stem {
       fill: none;
-      stroke: url(#stemGrad);
-      stroke-width: 5;
+      stroke: url(#stemNeon);
+      stroke-width: 5.5;
       stroke-linecap: round;
-      filter: drop-shadow(0 0 10px var(--stem-glow));
-      stroke-dasharray: 320;
-      stroke-dashoffset: 320;
-      transition: stroke-dashoffset 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.75));
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      transition: stroke-dashoffset 2.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .bloom-active .stem-path {
+    .bloom-active .main-stem { stroke-dashoffset: 0; }
+
+    /* Rumput Bercahaya di Bawah */
+    .grass-blade {
+      fill: none;
+      stroke: url(#grassNeon);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      opacity: 0;
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      transition: stroke-dashoffset 1.8s ease, opacity 1.2s ease;
+    }
+
+    .bloom-active .grass-blade {
+      opacity: 0.75;
       stroke-dashoffset: 0;
+      transition-delay: 0.5s;
     }
 
-    .leaf {
-      fill: url(#leafGrad);
-      filter: drop-shadow(0 0 8px var(--stem-glow));
+    /* Daun + Tulang Daun Bercahaya */
+    .leaf-group {
       transform: scale(0);
       opacity: 0;
-      transition: transform 1.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1s ease;
+      transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1.1s ease;
     }
 
-    .bloom-active .leaf-1 {
-      transform: scale(1);
-      opacity: 0.95;
-      transition-delay: 1.1s;
-    }
+    .bloom-active .lg-1 { transform: scale(1); opacity: 1; transition-delay: 1.05s; }
+    .bloom-active .lg-2 { transform: scale(1); opacity: 1; transition-delay: 1.35s; }
+    .bloom-active .lg-3 { transform: scale(0.85); opacity: 0.9; transition-delay: 1.6s; }
 
-    .bloom-active .leaf-2 {
-      transform: scale(1);
-      opacity: 0.95;
-      transition-delay: 1.45s;
-    }
-
-    .petal {
-      fill: url(#petalGrad);
-      stroke: rgba(255, 220, 235, 0.55);
+    /* Kelopak Berlapis */
+    .petal-layer {
+      stroke: rgba(255, 228, 240, 0.65);
       stroke-width: 0.8;
-      filter: drop-shadow(0 0 14px rgba(255, 107, 157, 0.75));
-      transform: rotate(0deg) scale(0.15);
+      filter: drop-shadow(0 0 15px rgba(255, 94, 152, 0.8));
+      transform: rotate(0deg) scale(0.12);
       opacity: 0;
-      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+      transition: transform 2.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
     }
 
-    .bloom-active .petal-back-l { transform: rotate(-64deg) scale(0.92); opacity: 0.65; transition-delay: 1.9s; }
-    .bloom-active .petal-back-r { transform: rotate(64deg) scale(0.92); opacity: 0.65; transition-delay: 1.9s; }
-    .bloom-active .petal-out-l  { transform: rotate(-44deg) scale(1);    opacity: 0.88; transition-delay: 2.15s; }
-    .bloom-active .petal-out-r  { transform: rotate(44deg) scale(1);     opacity: 0.88; transition-delay: 2.15s; }
-    .bloom-active .petal-mid-l  { transform: rotate(-22deg) scale(1.04); opacity: 0.95; transition-delay: 2.4s; }
-    .bloom-active .petal-mid-r  { transform: rotate(22deg) scale(1.04);  opacity: 0.95; transition-delay: 2.4s; }
-    .bloom-active .petal-center { transform: rotate(0deg) scale(1.08);   opacity: 1;    transition-delay: 2.65s; }
+    .bloom-active .p-far-l  { transform: rotate(-74deg) scale(0.88); opacity: 0.55; transition-delay: 1.85s; }
+    .bloom-active .p-far-r  { transform: rotate(74deg) scale(0.88);  opacity: 0.55; transition-delay: 1.85s; }
+    .bloom-active .p-out-l  { transform: rotate(-52deg) scale(0.98); opacity: 0.82; transition-delay: 2.1s; }
+    .bloom-active .p-out-r  { transform: rotate(52deg) scale(0.98);  opacity: 0.82; transition-delay: 2.1s; }
+    .bloom-active .p-mid-l  { transform: rotate(-28deg) scale(1.04); opacity: 0.93; transition-delay: 2.35s; }
+    .bloom-active .p-mid-r  { transform: rotate(28deg) scale(1.04);  opacity: 0.93; transition-delay: 2.35s; }
+    .bloom-active .p-in-l   { transform: rotate(-12deg) scale(1.06); opacity: 0.98; transition-delay: 2.6s; }
+    .bloom-active .p-in-r   { transform: rotate(12deg) scale(1.06);  opacity: 0.98; transition-delay: 2.6s; }
+    .bloom-active .p-crown  { transform: rotate(0deg) scale(1.1);    opacity: 1;    transition-delay: 2.8s; }
 
-    .stamen {
+    /* Benang Sari & Inti Cahaya Emas */
+    .core-stamen {
       opacity: 0;
       transform: scale(0.2);
-      transition: opacity 1.5s ease 3s, transform 1.8s ease 3s;
-      filter: drop-shadow(0 0 8px #fde047);
+      transition: opacity 1.6s ease 3.1s, transform 1.8s ease 3.1s;
+      filter: drop-shadow(0 0 10px #fde047);
     }
 
-    .bloom-active .stamen {
+    .bloom-active .core-stamen {
       opacity: 1;
       transform: scale(1);
     }
 
-    .pollen {
-      fill: #fef08a;
-      opacity: 0;
-    }
-
-    .bloom-active .pollen {
-      animation: risePollen 3.6s ease-in-out infinite;
-    }
-
-    @keyframes risePollen {
-      0% { transform: translateY(0) scale(0.5); opacity: 0; }
-      30% { opacity: 0.95; }
-      100% { transform: translateY(-95px) scale(1.2); opacity: 0; }
-    }
-
-    .final-message {
+    .finale-caption {
       max-width: 400px;
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1.8s ease 3.3s, transform 1.8s ease 3.3s;
+      transform: translateY(16px);
+      transition: opacity 1.8s ease 3.4s, transform 1.8s ease 3.4s;
+      z-index: 3;
     }
 
-    .bloom-active .final-message {
+    .bloom-active .finale-caption {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .final-message h2 {
+    .finale-caption h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 30px;
       color: #fff;
       margin-bottom: 10px;
-      text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+      text-shadow: 0 0 24px rgba(255, 94, 152, 0.65);
     }
 
-    .final-message p {
+    .finale-caption p {
       font-size: 14px;
-      line-height: 1.7;
-      color: #d1d5db;
+      line-height: 1.75;
+      color: #e2e8f0;
+    }
+
+    .touch-spark-hint {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--pink-soft);
+      opacity: 0.7;
     }
   </style>
 </head>
 <body>
 
-  <div id="particles"></div>
+  <canvas id="skyCanvas"></canvas>
 
-  <!-- Audio MPEG (Otomatis memutar lagu.mpeg di GitHub) -->
+  <!-- Audio Lagu Kamu -->
   <audio id="bgMusic" preload="auto" loop>
     <source src="lagu.mpeg" type="audio/mpeg">
     <source src="lagu.mp3" type="audio/mpeg" onerror="handleAudioMissing()">
   </audio>
 
-  <!-- Tombol Pemutar Musik -->
   <button class="music-pill" id="musicToggle" onclick="toggleMusic()">
     <div class="eq-bars">
       <span></span><span></span><span></span><span></span>
@@ -444,128 +619,189 @@
     <span id="musicLabel">Putar Musik</span>
   </button>
 
-  <!-- HALAMAN 1: PERMINTAAN MAAF -->
-  <section id="sec-apology" class="section active">
-    <div class="card-apology">
-      <span class="badge">Khusus Buat Kamu</span>
-      <h1 id="apologyTitle">Maafin Aku Ya...</h1>
-      <p class="apology-text" id="apologyBody"></p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="acceptApology()">Maafin 🤍</button>
+  <!-- STAGE 0: AMPLOP SURAT -->
+  <section id="sec-envelope" class="section active">
+    <div class="envelope-wrapper" id="envelopeBtn" onclick="openEnvelope()">
+      <div class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">🤍</div>
+      </div>
+      <p class="tap-hint">Ada pesan kecil buat kamu — ketuk amplopnya ya ✨</p>
+    </div>
+  </section>
+
+  <!-- STAGE 1: SURAT MAAF DENGAN EFEK KETIK -->
+  <section id="sec-apology" class="section">
+    <div class="letter-card">
+      <span class="pill-tag">Jujur Dari Hati</span>
+      <h1 id="apologyTitle"></h1>
+      <div class="typewriter-box" id="typewriterText"></div>
+      <div class="action-row" id="apologyActions">
+        <button class="btn-glow" onclick="goToGallery()">Maafin Aku 🤍</button>
         <button class="btn-dodge" id="dodgeBtn">Nggak</button>
       </div>
     </div>
   </section>
 
-  <!-- HALAMAN 2: GALERI FOTO DIA -->
+  <!-- STAGE 2: GALERI POLAROID DIA -->
   <section id="sec-gallery" class="section">
-    <div class="gallery-header">
-      <span class="badge">Alasan Aku Bersyukur</span>
-      <h1>Senyum Yang Nggak Boleh Ilang</h1>
-      <p>Lihat deh, kamu secantik dan seberharga ini buat aku.</p>
+    <div class="gallery-top">
+      <span class="pill-tag">Alasan Aku Bersyukur</span>
+      <h1>Senyum Yang Nggak Boleh Redup</h1>
+      <p>Ketuk fotonya ya — tiap momen sama kamu selalu berarti buat aku.</p>
     </div>
 
-    <div class="photo-grid" id="photoGrid"></div>
+    <div class="polaroid-stack" id="polaroidGrid"></div>
 
-    <button class="btn-primary" onclick="goToFlower()">Ada satu lagi buat kamu ✨</button>
+    <button class="btn-glow" onclick="goToFlower()">Lihat hadiah terakhir buat kamu ✨</button>
   </section>
 
-  <!-- HALAMAN 3: BUNGA BERCAHAYA MEKAR DI KEGELAPAN -->
+  <!-- STAGE 3: TAMAN BUNGA BERCAHAYA MEKAR DI KEGELAPAN -->
   <section id="sec-flower" class="section">
-    <div class="flower-stage" id="flowerStage">
-      <div class="ambient-aura"></div>
+    <div class="garden-stage" id="gardenStage">
+      <div class="bloom-halo"></div>
+      <div class="ground-glow"></div>
 
-      <svg id="glowing-flower" viewBox="0 0 400 460">
+      <svg id="luminousFlower" viewBox="0 0 400 460">
         <defs>
-          <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#065f46" />
-            <stop offset="50%" stop-color="#10b981" />
-            <stop offset="100%" stop-color="#6ee7b7" />
+          <linearGradient id="stemNeon" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#064e3b" />
+            <stop offset="45%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#a7f3d0" />
           </linearGradient>
 
-          <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#047857" />
+          <linearGradient id="grassNeon" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#022c22" />
             <stop offset="100%" stop-color="#34d399" />
           </linearGradient>
 
-          <linearGradient id="petalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#9d174d" />
-            <stop offset="45%" stop-color="#ec4899" />
-            <stop offset="85%" stop-color="#f9a8d4" />
-            <stop offset="100%" stop-color="#fff1f2" />
+          <linearGradient id="leafNeon" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#065f46" />
+            <stop offset="100%" stop-color="#6ee7b7" />
+          </linearGradient>
+
+          <linearGradient id="petalOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#831843" />
+            <stop offset="50%" stop-color="#db2777" />
+            <stop offset="100%" stop-color="#f9a8d4" />
+          </linearGradient>
+
+          <linearGradient id="petalInner" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#be185d" />
+            <stop offset="50%" stop-color="#f472b6" />
+            <stop offset="90%" stop-color="#ffe4e6" />
+            <stop offset="100%" stop-color="#ffffff" />
           </linearGradient>
         </defs>
 
-        <!-- Batang Bunga -->
-        <path class="stem-path" d="M 200 450 Q 182 330 200 195" />
+        <!-- Siluet Rumput Bercahaya di Dasar -->
+        <path class="grass-blade" d="M 165 448 Q 145 405 128 382" />
+        <path class="grass-blade" d="M 182 448 Q 168 395 158 368" />
+        <path class="grass-blade" d="M 218 448 Q 232 395 245 370" />
+        <path class="grass-blade" d="M 235 448 Q 255 408 272 385" />
 
-        <!-- Daun Kiri & Kanan -->
-        <g transform="translate(192, 345)">
-          <path class="leaf leaf-1" d="M 0 0 C -38 -8 -62 -34 -66 -58 C -36 -52 -14 -28 0 0 Z" />
-        </g>
-        <g transform="translate(195, 280)">
-          <path class="leaf leaf-2" d="M 0 0 C 38 -8 62 -34 66 -58 C 36 -52 14 -28 0 0 Z" />
-        </g>
+        <!-- Seluruh Bunga dalam Grup Goyang -->
+        <g class="flower-sway">
+          <!-- Batang Utama -->
+          <path class="main-stem" d="M 200 448 C 180 365 216 275 200 185" />
 
-        <!-- Kepala Bunga -->
-        <g transform="translate(200, 195)">
-          <path class="petal petal-back-l" d="M 0 0 C -26 -35 -24 -95 0 -118 C 24 -95 26 -35 0 0 Z" />
-          <path class="petal petal-back-r" d="M 0 0 C -26 -35 -24 -95 0 -118 C 24 -95 26 -35 0 0 Z" />
-
-          <path class="petal petal-out-l" d="M 0 0 C -30 -38 -28 -102 0 -126 C 28 -102 30 -38 0 0 Z" />
-          <path class="petal petal-out-r" d="M 0 0 C -30 -38 -28 -102 0 -126 C 28 -102 30 -38 0 0 Z" />
-
-          <g class="stamen">
-            <path d="M 0 0 Q -14 -45 -18 -82" stroke="#fde047" stroke-width="1.6" fill="none" />
-            <circle cx="-18" cy="-84" r="3.5" fill="#fef08a" />
-            <path d="M 0 0 L 0 -94" stroke="#fde047" stroke-width="1.8" fill="none" />
-            <circle cx="0" cy="-96" r="4" fill="#fff" />
-            <path d="M 0 0 Q 14 -45 18 -82" stroke="#fde047" stroke-width="1.6" fill="none" />
-            <circle cx="18" cy="-84" r="3.5" fill="#fef08a" />
+          <!-- Daun 1 (Kiri Bawah) -->
+          <g transform="translate(193, 355)">
+            <g class="leaf-group lg-1">
+              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                    d="M 0 0 C -42 -8 -68 -36 -74 -64 C -40 -56 -16 -30 0 0 Z" />
+              <path d="M -4 -4 Q -36 -28 -64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
+            </g>
           </g>
 
-          <path class="petal petal-mid-l" d="M 0 0 C -28 -36 -25 -98 0 -122 C 25 -98 28 -36 0 0 Z" />
-          <path class="petal petal-mid-r" d="M 0 0 C -28 -36 -25 -98 0 -122 C 25 -98 28 -36 0 0 Z" />
-          <path class="petal petal-center" d="M 0 0 C -26 -34 -22 -94 0 -116 C 22 -94 26 -34 0 0 Z" />
+          <!-- Daun 2 (Kanan Tengah) -->
+          <g transform="translate(204, 295)">
+            <g class="leaf-group lg-2">
+              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                    d="M 0 0 C 42 -8 68 -36 74 -64 C 40 -56 16 -30 0 0 Z" />
+              <path d="M 4 -4 Q 36 -28 64 -56" stroke="#d1fae5" stroke-width="1.1" fill="none" opacity="0.7" />
+            </g>
+          </g>
 
-          <circle class="pollen" cx="-25" cy="-40" r="2.2" style="animation-delay: 3.1s;" />
-          <circle class="pollen" cx="22" cy="-50" r="2.5" style="animation-delay: 3.7s;" />
-          <circle class="pollen" cx="-8" cy="-65" r="1.8" style="animation-delay: 4.2s;" />
-          <circle class="pollen" cx="14" cy="-35" r="2" style="animation-delay: 4.8s;" />
+          <!-- Daun 3 (Kiri Atas) -->
+          <g transform="translate(201, 240)">
+            <g class="leaf-group lg-3">
+              <path fill="url(#leafNeon)" filter="drop-shadow(0 0 8px rgba(52,211,153,0.6))"
+                    d="M 0 0 C -34 -6 -54 -28 -58 -50 C -32 -44 -12 -22 0 0 Z" />
+            </g>
+          </g>
+
+          <!-- Kepala Bunga Bercahaya -->
+          <g transform="translate(200, 185)">
+            <!-- Kelopak Paling Belakang -->
+            <path class="petal-layer p-far-l" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
+            <path class="petal-layer p-far-r" fill="url(#petalOuter)" d="M 0 0 C -28 -38 -26 -102 0 -124 C 26 -102 28 -38 0 0 Z" />
+
+            <!-- Kelopak Luar -->
+            <path class="petal-layer p-out-l" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
+            <path class="petal-layer p-out-r" fill="url(#petalOuter)" d="M 0 0 C -32 -42 -30 -110 0 -134 C 30 -110 32 -42 0 0 Z" />
+
+            <!-- Benang Sari Emas Bercahaya -->
+            <g class="core-stamen">
+              <path d="M 0 0 Q -18 -50 -24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
+              <circle cx="-24" cy="-94" r="3.5" fill="#fef08a" />
+              <path d="M 0 0 Q -8 -55 -10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
+              <circle cx="-10" cy="-106" r="3.8" fill="#fff" />
+              <path d="M 0 0 L 0 -112" stroke="#fde047" stroke-width="1.8" fill="none" />
+              <circle cx="0" cy="-115" r="4.5" fill="#fff" />
+              <path d="M 0 0 Q 8 -55 10 -104" stroke="#fde047" stroke-width="1.6" fill="none" />
+              <circle cx="10" cy="-106" r="3.8" fill="#fff" />
+              <path d="M 0 0 Q 18 -50 24 -92" stroke="#fde047" stroke-width="1.5" fill="none" />
+              <circle cx="24" cy="-94" r="3.5" fill="#fef08a" />
+            </g>
+
+            <!-- Kelopak Tengah -->
+            <path class="petal-layer p-mid-l" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
+            <path class="petal-layer p-mid-r" fill="url(#petalInner)" d="M 0 0 C -30 -40 -26 -106 0 -130 C 26 -106 30 -40 0 0 Z" />
+
+            <!-- Kelopak Dalam & Mahkota -->
+            <path class="petal-layer p-in-l" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
+            <path class="petal-layer p-in-r" fill="url(#petalInner)" d="M 0 0 C -26 -36 -22 -100 0 -122 C 22 -100 26 -36 0 0 Z" />
+            <path class="petal-layer p-crown" fill="url(#petalInner)" d="M 0 0 C -24 -34 -20 -96 0 -118 C 20 -96 24 -34 0 0 Z" />
+          </g>
         </g>
       </svg>
     </div>
 
-    <div class="final-message" id="finalMessage">
+    <div class="finale-caption" id="finaleCaption">
       <h2>Mekar Lagi Ya, Sayang</h2>
       <p id="finalText"></p>
+      <div class="touch-spark-hint">✨ Sentuh layar di mana aja untuk menerbangkan cahaya ✨</div>
     </div>
   </section>
 
   <script>
     // =====================================================================
-    // 1. EDIT TEKS, JUDUL LAGU & FOTO DIA DI BAGIAN INI SAJA
+    // PENGATURAN TEKS & FOTO (SUDAH SESUAI FILE .JPEG & LAGU.MPEG KAMU)
     // =====================================================================
     const KONFIGURASI = {
       judulLagu: "Lagu Buat Kamu 🎵",
       judulMaaf: "Maafin Aku Ya, Sayang...",
       isiMaaf:
         "Aku sadar hari ini aku udah bikin kamu sedih dan kecewa.\n" +
-        "Nggak ada alasan buat ngebelain diri—aku salah udah bikin mood kamu berantakan.\n\n" +
-        "Maafin aku ya? Aku nggak suka lihat kamu sedih kayak gini.",
+        "Nggak ada alasan buat ngebelain diri—aku salah udah bikin hati kamu nggak enak.\n\n" +
+        "Maafin aku ya? Aku nggak pernah mau jadi alasan senyum kamu hilang.",
 
       galeriFoto: [
         {
+          tag: "Favoritku #1",
           file: "foto1.jpeg",
-          caption: "Ini salah satu foto favorit aku. Senyum kamu di sini selalu bikin hari aku tenang."
+          caption: "Senyum kamu di foto ini selalu jadi alasan hari aku terasa tenang."
         },
         {
+          tag: "Favoritku #2",
           file: "foto2.jpeg",
-          caption: "Maaf ya hari ini aku malah jadi alasan senyum ini meredup."
+          caption: "Maaf ya hari ini aku malah bikin mood kamu berantakan."
         },
         {
+          tag: "Favoritku #3",
           file: "foto3.jpeg",
-          caption: "Kamu selalu jadi orang paling berharga buat aku, jangan sedih lama-lama ya."
+          caption: "Kamu selalu jadi orang paling berharga buat aku. Jangan sedih lama-lama ya."
         }
       ],
 
@@ -576,90 +812,251 @@
     // =====================================================================
 
     document.getElementById("apologyTitle").textContent = KONFIGURASI.judulMaaf;
-    document.getElementById("apologyBody").textContent = KONFIGURASI.isiMaaf;
     document.getElementById("finalText").textContent = KONFIGURASI.pesanAkhirBunga;
 
-    // Render Galeri Foto
-    const grid = document.getElementById("photoGrid");
+    // Render Polaroid
+    const grid = document.getElementById("polaroidGrid");
+    const tilts = ["-1.5deg", "1.4deg", "-1.1deg"];
     KONFIGURASI.galeriFoto.forEach((item, idx) => {
       const card = document.createElement("div");
-      card.className = "photo-card";
+      card.className = "polaroid";
+      card.style.setProperty("--tilt", tilts[idx % tilts.length]);
       card.style.animationDelay = `${idx * 0.25}s`;
       card.innerHTML = `
-        <div class="photo-wrap">
-          <img src="${item.file}" alt="Foto Kamu ${idx + 1}"
-               onerror="this.src='https://placehold.co/600x750/16142b/ff6b9d?text=Pasang+${item.file}+Di+Sini'">
+        <span class="polaroid-badge">${item.tag}</span>
+        <div class="polaroid-img">
+          <img src="${item.file}" alt="Foto ${idx + 1}"
+               onerror="this.src='https://placehold.co/600x750/16142b/ff5e98?text=${item.file}'">
         </div>
-        <p class="photo-caption">"${item.caption}"</p>
+        <p class="polaroid-note">"${item.caption}"</p>
       `;
+      card.addEventListener("click", (e) => spawnHeart(e.clientX, e.clientY));
       grid.appendChild(card);
     });
 
-    // Partikel Cahaya Latar
-    const particleBox = document.getElementById("particles");
-    for (let i = 0; i < 24; i++) {
-      const p = document.createElement("div");
-      p.className = "particle";
-      const size = Math.random() * 4 + 2;
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.top = `${Math.random() * 100}%`;
-      p.style.setProperty("--dur", `${Math.random() * 4 + 4}s`);
-      p.style.setProperty("--delay", `${Math.random() * 4}s`);
-      particleBox.appendChild(p);
+    function spawnHeart(x, y) {
+      const hearts = ["🤍", "💖", "✨", "🌸"];
+      for (let i = 0; i < 3; i++) {
+        const h = document.createElement("div");
+        h.className = "tap-heart";
+        h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.left = `${x + (Math.random() * 40 - 20)}px`;
+        h.style.top = `${y + (Math.random() * 20 - 10)}px`;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
     }
 
-    // Tombol "Nggak" yang Menghindar Lucu
-    const dodgeBtn = document.getElementById("dodgeBtn");
-    const teksKabur = ["Yakin?", "Jangan dong 🥺", "Eits meleset", "Klik Maafin aja 🤍", "Nggak bisa diklik~"];
-    let dodgeCount = 0;
+    // Navigasi Stage
+    function switchStage(fromId, toId, callback) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+      fromEl.style.opacity = "0";
+      setTimeout(() => {
+        fromEl.classList.remove("active");
+        toEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (callback) callback();
+      }, 650);
+    }
 
-    function moveButton(e) {
+    // Buka Amplop + Mulai Musik + Efek Ketik
+    function openEnvelope() {
+      const env = document.getElementById("envelopeBtn");
+      if (env.classList.contains("opened")) return;
+      env.classList.add("opened");
+      startMusic();
+
+      setTimeout(() => {
+        switchStage("sec-envelope", "sec-apology", startTypewriter);
+      }, 650);
+    }
+
+    function startTypewriter() {
+      const box = document.getElementById("typewriterText");
+      const text = KONFIGURASI.isiMaaf;
+      let i = 0;
+      box.innerHTML = '<span class="cursor-blink"></span>';
+
+      const timer = setInterval(() => {
+        if (i < text.length) {
+          const currentSlice = text.slice(0, i + 1);
+          box.innerHTML = currentSlice + '<span class="cursor-blink"></span>';
+          i++;
+        } else {
+          clearInterval(timer);
+          box.textContent = text;
+          document.getElementById("apologyActions").classList.add("show");
+        }
+      }, 28);
+    }
+
+    // Tombol Nggak Menghindar Lucu
+    const dodgeBtn = document.getElementById("dodgeBtn");
+    const dodgePhrases = ["Yakin?", "Jangan dong 🥺", "Eits meleset", "Klik Maafin aja 🤍", "Nggak bisa~"];
+    let dodgeIdx = 0;
+
+    function dodgeAction(e) {
       e.preventDefault();
-      dodgeCount++;
+      dodgeIdx++;
       const maxX = window.innerWidth - dodgeBtn.offsetWidth - 24;
       const maxY = window.innerHeight - dodgeBtn.offsetHeight - 24;
-      const randX = Math.max(16, Math.floor(Math.random() * maxX));
-      const randY = Math.max(16, Math.floor(Math.random() * maxY));
-
       dodgeBtn.style.position = "fixed";
-      dodgeBtn.style.left = `${randX}px`;
-      dodgeBtn.style.top = `${randY}px`;
-      dodgeBtn.style.zIndex = "40";
-      dodgeBtn.textContent = teksKabur[dodgeCount % teksKabur.length];
+      dodgeBtn.style.left = `${Math.max(16, Math.random() * maxX)}px`;
+      dodgeBtn.style.top = `${Math.max(16, Math.random() * maxY)}px`;
+      dodgeBtn.style.zIndex = "55";
+      dodgeBtn.textContent = dodgePhrases[dodgeIdx % dodgePhrases.length];
     }
 
-    dodgeBtn.addEventListener("mouseover", moveButton);
-    dodgeBtn.addEventListener("touchstart", moveButton);
-    dodgeBtn.addEventListener("click", moveButton);
+    dodgeBtn.addEventListener("mouseover", dodgeAction);
+    dodgeBtn.addEventListener("touchstart", dodgeAction);
+    dodgeBtn.addEventListener("click", dodgeAction);
 
-    // Navigasi Antar Halaman
-    function switchSection(hideId, showId) {
-      const current = document.getElementById(hideId);
-      const next = document.getElementById(showId);
-      current.style.opacity = "0";
-      setTimeout(() => {
-        current.classList.remove("active");
-        next.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 600);
-    }
-
-    function acceptApology() {
-      startMusic();
-      switchSection("sec-apology", "sec-gallery");
+    function goToGallery() {
+      switchStage("sec-apology", "sec-gallery");
     }
 
     function goToFlower() {
-      switchSection("sec-gallery", "sec-flower");
-      setTimeout(() => {
-        document.getElementById("flowerStage").classList.add("bloom-active");
-      }, 750);
+      switchStage("sec-gallery", "sec-flower", () => {
+        setTimeout(() => {
+          document.getElementById("gardenStage").classList.add("bloom-active");
+          // Semburan kunang-kunang otomatis di sekitar kelopak saat mekar
+          setTimeout(() => {
+            for (let k = 0; k < 18; k++) {
+              spawnFirefly(
+                window.innerWidth / 2 + (Math.random() * 140 - 70),
+                window.innerHeight * 0.36 + (Math.random() * 100 - 50)
+              );
+            }
+          }, 2600);
+        }, 450);
+      });
     }
 
     // =====================================================================
-    // SISTEM MUSIK GANDA (LAGU.MPEG + PIANO ROMANTIS BAWAAN)
+    // CANVAS LANGIT MALAM, BINTANG JATUH & KUNANG-KUNANG INTERAKTIF
+    // =====================================================================
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.015 + 0.005
+    }));
+
+    const fireflies = Array.from({ length: 22 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: -Math.random() * 0.45 - 0.15,
+      size: Math.random() * 2.4 + 1.2,
+      life: 1,
+      decay: 0,
+      hue: Math.random() > 0.4 ? "255, 130, 185" : "253, 224, 71"
+    }));
+
+    let shootingStar = null;
+
+    function spawnFirefly(x, y) {
+      fireflies.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: -Math.random() * 2.0 - 0.5,
+        size: Math.random() * 3 + 1.6,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.01,
+        hue: Math.random() > 0.5 ? "255, 110, 175" : "254, 240, 138"
+      });
+    }
+
+    window.addEventListener("pointerdown", (e) => {
+      if (document.getElementById("sec-flower").classList.contains("active")) {
+        for (let i = 0; i < 8; i++) spawnFirefly(e.clientX, e.clientY);
+      }
+    });
+
+    function animateSky() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Bintang Berkelip
+      stars.forEach((s) => {
+        s.alpha += s.speed;
+        const a = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.7;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+        ctx.fill();
+      });
+
+      // Bintang Jatuh Sesekali
+      if (!shootingStar && Math.random() < 0.006) {
+        shootingStar = {
+          x: Math.random() * W * 0.8,
+          y: Math.random() * H * 0.35,
+          vx: 7 + Math.random() * 4,
+          vy: 3.5 + Math.random() * 2,
+          life: 1
+        };
+      }
+      if (shootingStar) {
+        ctx.beginPath();
+        ctx.moveTo(shootingStar.x, shootingStar.y);
+        ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
+        ctx.strokeStyle = `rgba(255, 220, 240, ${shootingStar.life})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        shootingStar.x += shootingStar.vx;
+        shootingStar.y += shootingStar.vy;
+        shootingStar.life -= 0.025;
+        if (shootingStar.life <= 0) shootingStar = null;
+      }
+
+      // Kunang-kunang Bercahaya
+      for (let i = fireflies.length - 1; i >= 0; i--) {
+        const f = fireflies[i];
+        f.x += f.vx + Math.sin(Date.now() * 0.002 + i) * 0.25;
+        f.y += f.vy;
+
+        if (f.decay > 0) {
+          f.life -= f.decay;
+          if (f.life <= 0) {
+            fireflies.splice(i, 1);
+            continue;
+          }
+        } else {
+          if (f.y < -10) f.y = H + 10;
+          if (f.x < -10) f.x = W + 10;
+          if (f.x > W + 10) f.x = -10;
+        }
+
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size * 3.5);
+        grad.addColorStop(0, `rgba(${f.hue}, ${f.life})`);
+        grad.addColorStop(1, `rgba(${f.hue}, 0)`);
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.size * 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
+
+    // =====================================================================
+    // PEMUTAR MUSIK (LAGU.MPEG + CADANGAN PIANO BALLAD)
     // =====================================================================
     const bgMusic = document.getElementById("bgMusic");
     const musicPill = document.getElementById("musicToggle");
@@ -671,114 +1068,63 @@
     let synthTimer = null;
     let stepIndex = 0;
 
-    function handleAudioMissing() {
-      hasCustomAudio = false;
-    }
+    function handleAudioMissing() { hasCustomAudio = false; }
 
     const balladSequence = [
       { chord: [130.81, 261.63, 329.63], note: 659.25 },
-      { chord: null,                     note: 783.99 },
-      { chord: [246.94, 329.63],         note: 987.77 },
-      { chord: null,                     note: 880.00 },
+      { chord: null, note: 783.99 },
+      { chord: [246.94, 329.63], note: 987.77 },
+      { chord: null, note: 880.00 },
       { chord: [110.00, 220.00, 261.63], note: 783.99 },
-      { chord: null,                     note: 659.25 },
-      { chord: [196.00, 261.63],         note: 587.33 },
-      { chord: null,                     note: 523.25 },
-      { chord: [87.31, 174.61, 220.00],  note: 440.00 },
-      { chord: null,                     note: 523.25 },
-      { chord: [164.81, 220.00],         note: 659.25 },
-      { chord: null,                     note: 783.99 },
-      { chord: [98.00, 196.00, 246.94],  note: 698.46 },
-      { chord: null,                     note: 659.25 },
-      { chord: [164.81, 246.94],         note: 587.33 },
-      { chord: null,                     note: 493.88 }
+      { chord: null, note: 659.25 },
+      { chord: [196.00, 261.63], note: 587.33 },
+      { chord: null, note: 523.25 }
     ];
 
-    function triggerPianoVoice(freq, volume, duration, isBass) {
+    function triggerPianoVoice(freq, vol, dur) {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
+      const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
-      osc1.type = "sine";
-      osc2.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq, now);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(isBass ? 520 : 1250, now);
-
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc1.connect(filter);
-      osc2.connect(filter);
-      filter.connect(gain);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
       gain.connect(audioCtx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + duration + 0.05);
-      osc2.stop(now + duration + 0.05);
-    }
-
-    function playBalladStep() {
-      const current = balladSequence[stepIndex % balladSequence.length];
-      stepIndex++;
-
-      if (current.chord) {
-        current.chord.forEach((f, i) => {
-          triggerPianoVoice(f, i === 0 ? 0.045 : 0.028, 2.4, i === 0);
-        });
-      }
-      if (current.note) {
-        triggerPianoVoice(current.note, 0.055, 1.9, false);
-      }
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
     }
 
     function startPianoBallad() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
       clearInterval(synthTimer);
-      playBalladStep();
-      synthTimer = setInterval(playBalladStep, 760);
+      synthTimer = setInterval(() => {
+        const cur = balladSequence[stepIndex++ % balladSequence.length];
+        if (cur.chord) cur.chord.forEach((f) => triggerPianoVoice(f, 0.03, 2.2));
+        if (cur.note) triggerPianoVoice(cur.note, 0.05, 1.8);
+      }, 760);
       setPlayingUI(true);
     }
 
     function setPlayingUI(playing) {
       isPlaying = playing;
-      if (playing) {
-        musicPill.classList.add("playing");
-        musicLabel.textContent = KONFIGURASI.judulLagu;
-      } else {
-        musicPill.classList.remove("playing");
-        musicLabel.textContent = "Musik Dijeda";
-      }
+      musicPill.classList.toggle("playing", playing);
+      musicLabel.textContent = playing ? KONFIGURASI.judulLagu : "Musik Dijeda";
     }
 
     function startMusic() {
       if (isPlaying) return;
-
       if (hasCustomAudio) {
-        bgMusic.volume = 0.65;
-        const playPromise = bgMusic.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              setPlayingUI(true);
-            })
-            .catch(() => {
-              hasCustomAudio = false;
-              startPianoBallad();
-            });
+        bgMusic.volume = 0.7;
+        const p = bgMusic.play();
+        if (p) {
+          p.then(() => setPlayingUI(true)).catch(() => {
+            hasCustomAudio = false;
+            startPianoBallad();
+          });
         } else {
           setPlayingUI(true);
         }
@@ -789,9 +1135,7 @@
 
     function toggleMusic() {
       if (isPlaying) {
-        if (hasCustomAudio && !bgMusic.paused) {
-          bgMusic.pause();
-        }
+        if (hasCustomAudio && !bgMusic.paused) bgMusic.pause();
         clearInterval(synthTimer);
         setPlayingUI(false);
       } else {
