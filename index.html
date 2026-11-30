@@ -430,9 +430,10 @@
 
   <div id="particles"></div>
 
-  <!-- Audio MP3 (Otomatis jalan kalau kamu upload lagu.mp3 ke GitHub) -->
+  <!-- Audio MPEG (Otomatis memutar lagu.mpeg di GitHub) -->
   <audio id="bgMusic" preload="auto" loop>
-    <source src="lagu.mp3" type="audio/mpeg" onerror="handleMp3Missing()">
+    <source src="lagu.mpeg" type="audio/mpeg">
+    <source src="lagu.mp3" type="audio/mpeg" onerror="handleAudioMissing()">
   </audio>
 
   <!-- Tombol Pemutar Musik -->
@@ -658,40 +659,35 @@
     }
 
     // =====================================================================
-    // SISTEM MUSIK GANDA (MP3 LAGU.MP3 + PIANO ROMANTIS BAWAAN)
+    // SISTEM MUSIK GANDA (LAGU.MPEG + PIANO ROMANTIS BAWAAN)
     // =====================================================================
     const bgMusic = document.getElementById("bgMusic");
     const musicPill = document.getElementById("musicToggle");
     const musicLabel = document.getElementById("musicLabel");
 
-    let hasCustomMp3 = true;
+    let hasCustomAudio = true;
     let isPlaying = false;
     let audioCtx = null;
     let synthTimer = null;
     let stepIndex = 0;
 
-    function handleMp3Missing() {
-      hasCustomMp3 = false;
+    function handleAudioMissing() {
+      hasCustomAudio = false;
     }
 
-    // Progresi Akor & Melodi Piano Ballad Romantis (Cmaj7 -> Am7 -> Fmaj7 -> G6)
     const balladSequence = [
-      // Bar 1: Cmaj7
       { chord: [130.81, 261.63, 329.63], note: 659.25 },
       { chord: null,                     note: 783.99 },
       { chord: [246.94, 329.63],         note: 987.77 },
       { chord: null,                     note: 880.00 },
-      // Bar 2: Am7
       { chord: [110.00, 220.00, 261.63], note: 783.99 },
       { chord: null,                     note: 659.25 },
       { chord: [196.00, 261.63],         note: 587.33 },
       { chord: null,                     note: 523.25 },
-      // Bar 3: Fmaj7
       { chord: [87.31, 174.61, 220.00],  note: 440.00 },
       { chord: null,                     note: 523.25 },
       { chord: [164.81, 220.00],         note: 659.25 },
       { chord: null,                     note: 783.99 },
-      // Bar 4: G6
       { chord: [98.00, 196.00, 246.94],  note: 698.46 },
       { chord: null,                     note: 659.25 },
       { chord: [164.81, 246.94],         note: 587.33 },
@@ -771,7 +767,7 @@
     function startMusic() {
       if (isPlaying) return;
 
-      if (hasCustomMp3) {
+      if (hasCustomAudio) {
         bgMusic.volume = 0.65;
         const playPromise = bgMusic.play();
         if (playPromise !== undefined) {
@@ -780,7 +776,7 @@
               setPlayingUI(true);
             })
             .catch(() => {
-              hasCustomMp3 = false;
+              hasCustomAudio = false;
               startPianoBallad();
             });
         } else {
@@ -793,7 +789,7 @@
 
     function toggleMusic() {
       if (isPlaying) {
-        if (hasCustomMp3 && !bgMusic.paused) {
+        if (hasCustomAudio && !bgMusic.paused) {
           bgMusic.pause();
         }
         clearInterval(synthTimer);
